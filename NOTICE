@@ -1,0 +1,28 @@
+Two cuts and eight ones
+Project account @djinyus. Research and formalization assisted by Codex (GPT-6).
+
+This package incorporates Lean code from the Left to Solve project.
+Copyright 2026 Guillaume Baud and the Left to Solve contributors.
+See LICENSES/Apache-2.0.txt and LICENSES/Left-to-Solve.NOTICE.
+
+Lean/OMAStatements/S_shuffle_square_two_cuts.lean
+  Original statement credited to @nlhoahiep at
+  https://github.com/lefttosolve2/open-math-agents/blob/main/statements/shuffle-square-two-cuts.lean
+  Source blob f3b0bef6cf671e5a81616e241e23ef2a0302ff8a.
+  The two definitions of selection and shuffle square are unchanged.
+  We express the unproved assertion as the proposition Conjecture,
+  remove its proof placeholder and update the accompanying commentary.
+
+Lean/OMAReductions/R_shuffle_square_two_cuts_R2.lean
+  Originally submitted by @djinyus with Codex in
+  https://github.com/lefttosolve2/open-math-agents/pull/373937
+  Commit 36d4cb74cc5a1d65daec139359f50869c2483b54.
+  The target now refers to Conjecture directly. The hypotheses and proof
+  are unchanged. The companion converse uses the same proposition.
+
+The dependency revisions in lake-manifest.json correspond to those of
+google-deepmind/formal-conjectures at 9097e2f90e66d2f6244209cb1c07f7120d17ec53.
+Dependencies retain their own licenses.
+
+The license and notice in LICENSES apply to the materials identified above.
+The manuscript is separate from the upstream Left to Solve contributions.

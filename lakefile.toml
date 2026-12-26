@@ -1,0 +1,56 @@
+name = "twoCuts"
+defaultTargets = ["TwoCuts"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "TwoCuts"
+srcDir = "Lean"
+roots = [
+    "TwoCuts",
+    "Arithmetic",
+    "Attach",
+    "Bound",
+    "Bridge",
+    "Buffered",
+    "CapSpec",
+    "Cases",
+    "Cert",
+    "Coverage",
+    "Criteria",
+    "CutAudit",
+    "CutBase",
+    "Double",
+    "Eight",
+    "Examples",
+    "FourBuffer",
+    "FourLink",
+    "GapTable",
+    "Gaps",
+    "GoalTen",
+    "Machine",
+    "Many",
+    "Marks",
+    "Minimum",
+    "Negative",
+    "OMAReductions.R_shuffle_square_two_cuts_R2",
+    "OMAStatements.S_shuffle_square_two_cuts",
+    "Opposite",
+    "Packet",
+    "Patterns",
+    "PotBound",
+    "PotCert",
+    "PotCircle",
+    "Potential",
+    "Region",
+    "Ring",
+    "Rows",
+    "Sparse",
+    "Ten",
+    "TenReg",
+    "TenSpec",
+    "TwoMarks"
+]
