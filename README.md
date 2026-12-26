@@ -2,7 +2,9 @@
 
 **Eight is the least possible number of ones in an even binary shuffle anti-square.** This answers [Vamshi Jandhyala’s Remark 5](https://hexagonmath.org/pdf/2612.02602v1#page=8). Jandhyala supplied the example with eight ones. The main new step is a lower bound that works for every word length.
 
-[Standalone Lean proof](standalone/EightOnes.lean) · [Full development](Lean/TwoCuts.lean) · [Review guide](REVIEW.md) · [Wiki record](https://lefttoask.com/contribute/e4501b2602fab2b9623d)
+[Read the preprint (PDF)](paper/TwoCuts.pdf) · [LaTeX source](paper/TwoCuts.tex) · [Standalone Lean proof](standalone/EightOnes.lean) · [Full development](Lean/TwoCuts.lean) · [Review guide](REVIEW.md) · [Wiki record](https://lefttoask.com/contribute/e4501b2602fab2b9623d)
+
+The preprint has no author byline and awaits independent mathematical review. Sections 2 and 3 give a self-contained proof of the minimum. Sections 4 and 5 address the two-cut problem.
 
 A word is **even** if both letter counts are even. A **shuffle square** can be partitioned into two equal subsequences, each read in its original order. For example, 0110 fails this test, but its rotation 1100 passes because both copies can read 10. An even word is a **shuffle anti-square** if every rotation fails, including the original word.
 
@@ -27,6 +29,7 @@ Install [elan](https://github.com/leanprover/elan) and Python 3.10 or later. Run
 ```sh
 lake exe cache get
 python3 verify.py
+python3 tools/check_paper.py
 python3 tools/controls.py
 ```
 
@@ -39,6 +42,19 @@ lake env lean standalone/EightOnes.lean
 ```
 
 This single file imports only Mathlib. It defines a shuffle recursively. The main project also proves that the recursive predicate is equivalent to the [Left to Solve position-based statement](Lean/OMAStatements/S_shuffle_square_two_cuts.lean) in [CutBase.lean](Lean/CutBase.lean). The standalone and project proofs share the six-gap argument.
+
+## Check and build the preprint
+
+The manuscript checker reads [TwoCuts.tex](paper/TwoCuts.tex) directly. It verifies the two-cut example, checks the 112 entries in Table 1 and rules out all 2,561 failure branches in the interval calculation. The required Python scripts use only the standard library. For a second check of the integer inequalities, run `python3 tools/intervals_z3.py` with the optional `z3-solver` package (tested with 5.5.0).
+
+The LaTeX source is self-contained. In a TeX Live installation with Latin Modern, run the following from the repository root.
+
+```sh
+cd paper
+for pass in 1 2 3; do
+  pdflatex -no-shell-escape -halt-on-error TwoCuts.tex || exit 1
+done
+```
 
 ## Run an example
 

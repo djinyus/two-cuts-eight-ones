@@ -1,0 +1,1030 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=26mm,top=27mm,bottom=28mm,headheight=15pt,headsep=12pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,xcolor}
+\usepackage[hypertexnames=false]{hyperref}
+\definecolor{ink}{HTML}{182D3C}
+\definecolor{accent}{HTML}{006464}
+\definecolor{muted}{HTML}{435B67}
+\definecolor{ruby}{HTML}{942F42}
+\definecolor{cobalt}{HTML}{175696}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,citecolor=accent,
+  pdftitle={Two cuts and eight ones},pdfauthor={},
+  pdfsubject={The minimum number of ones in a binary shuffle anti-square},
+  pdfkeywords={shuffle square, cutting distance, binary words, Lean 4}}
+\urlstyle{same}
+\makeatletter
+\def\ps@note{\let\@mkboth\@gobbletwo
+  \def\@oddhead{\small\sffamily\color{muted}Two cuts and eight ones\hfill
+    \scriptsize RESEARCH PREPRINT\enspace/\enspace 26 DECEMBER 2026}
+  \let\@evenhead\@oddhead
+  \def\@oddfoot{\hfil\small\sffamily\color{muted}\thepage\hfil}
+  \let\@evenfoot\@oddfoot}
+\renewcommand\section{\@startsection{section}{1}{0pt}
+  {-2.65ex plus -.5ex minus -.2ex}{1.2ex plus .2ex}
+  {\normalfont\Large\sffamily\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}
+  {-2ex plus -.5ex minus -.2ex}{.8ex plus .2ex}
+  {\normalfont\large\sffamily\bfseries\color{accent}}}
+\makeatother
+\pagestyle{note}
+\raggedbottom
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{1.6pt plus .6pt}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\tabcolsep}{6pt}
+\renewcommand\arraystretch{1.12}
+\widowpenalty=10000 \clubpenalty=10000
+\newtheoremstyle{result}{7pt}{7pt}{\itshape}{}{\color{ink}\bfseries}{.}{.5em}{}
+\theoremstyle{result}
+\newtheorem{thm}{Theorem}
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Z}[1]{0^{#1}}
+\newcommand{\pos}[1]{(#1)_{+}}
+\newcommand{\lab}[1]{\textsf{\textbf{\color{accent}#1}}}
+\newcommand{\br}[1]{\textcolor{ruby}{\mathtt{#1}}}
+\newcommand{\bb}[1]{\textcolor{cobalt}{\mathtt{#1}}}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\cuts}{\operatorname{cut}}
+\newcommand{\RR}{\mathsf{R}}
+\newcommand{\BB}{\mathsf{B}}
+\newcommand{\nom}[1]{\texttt{\small #1}}
+\newcommand{\Dtest}{\mathsf{D}}
+\newcommand{\Ftest}{\mathsf{F}}
+\newcommand{\Gtest}{\mathsf{G}}
+\newcommand{\refcode}[2]{\href{https://github.com/djinyus/two-cuts-eight-ones/blob/a21d3a878e0b5c1cec68c1dc3267d9f3ba98db53/#1}{\nom{#2}}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\color{accent}\bfseries COMBINATORICS ON WORDS}\hfill
+{\small\sffamily\color{muted}Preprint v1 \enspace/\enspace 26 December 2026}
+\par\vspace{2pt}\hrule height .6pt
+\vspace{16pt}
+\noindent{\fontsize{27}{31}\selectfont\bfseries\sffamily\color{ink}Two cuts and eight ones\par}
+\vspace{3pt}
+\noindent{\large\color{muted}The minimum number of ones in a binary shuffle anti-square\par}
+\vspace{13pt}
+\noindent\lab{Abstract.}
+A binary word is even if each letter occurs an even number of times.
+A shuffle square is an interleaving of two identical words.
+We prove that every even binary word with at most six ones has a
+rotation that is a shuffle square. Together with an example of
+Jandhyala, this gives the exact minimum of eight ones for failure
+of every rotation. Two cuts followed by a permutation of the three
+pieces suffice whenever either letter occurs at most ten times.
+Among words with eight ones and an even number of zeros tending to
+infinity, a positive fraction require exactly two cuts. The lower
+bound uses two explicit colorings of six ones. The proof for ten
+uses a queue with a prescribed initial string of zeros. All three
+theorems have been verified in Lean 4.
+
+\smallskip\noindent{\small\textbf{MSC 2020.} 68R15, 05A05.
+\quad\textbf{Keywords.} Shuffle squares, rotations, binary words.}
+
+\section{Rotations and cutting distance}\label{sec:intro}
+A shuffle of $X$ and $Y$ uses every letter of both words exactly
+once and preserves the order in each. Equivalently, the positions can
+be colored red and blue so that the two subsequences spell $X$ and $Y$.
+In a \emph{shuffle square}, $X=Y$. For instance, $0110$ fails this
+test, whereas the rotation $\br{1}\bb{1}\br{0}\bb{0}$ passes it.
+We call an even binary word a \emph{shuffle anti-square} if none of
+its rotations, including the identity, is a shuffle square.
+
+Write $\cuts(w)$ for the fewest cuts into consecutive pieces that can
+be permuted to form a shuffle square. For even $w$ this number exists,
+since individual letters can be rearranged in pairs. Empty pieces are
+allowed. A single cut permits a rotation, so an anti-square is precisely
+an even word with $\cuts(w)\ge 2$. Grytczuk, Pawlik and Ruci\'nski
+\cite[Conjecture~3]{gpr} ask whether $\cuts(w)\le 2$ for every even
+binary word. This question remains open.
+
+The shortest anti-squares have length 24 \cite{gpp}. Jandhyala
+\cite{j} constructed anti-squares of every even length from 24
+onwards. One of his families has only eight ones and starts at
+length 34. His search found no example with fewer ones through that
+length. He asked whether a longer word with at most six ones could
+work \cite[Remark~5]{j}. Our first result settles this question.
+
+\begin{thm}\label{th:least}
+Every even binary word with at most six ones has a shuffle-square
+rotation. The minimum number of ones in a binary shuffle anti-square
+is eight.
+\end{thm}
+
+
+\begin{thm}\label{th:ten}
+If $w$ is even and either letter occurs at most ten times, then
+$\cuts(w)\le 2$. There is no restriction on the other letter count.
+\end{thm}
+
+\begin{thm}\label{th:many}
+Let $r\ge1$ be an integer and $N\ge312r+650$ even. Among the words
+with $N$ zeros and eight ones, at least $r^8$ have cutting distance
+exactly two and at least $r$ zeros between every two consecutive ones
+on the circle.
+\end{thm}
+
+\newpage
+The count in Theorem~\ref{th:many} distinguishes linear words.
+In particular, if $A_N$ is the number of linear words with $N$
+zeros and eight ones requiring two cuts, then
+\begin{equation}\label{eq:density}
+  \liminf_{\substack{N\to\infty\\N\ \mathrm{even}}}
+  \frac{A_N}{\binom{N+8}{8}}\ \ge\ \frac{8!}{312^8}.
+\end{equation}
+This fixes the number of ones. When one instead fixes only the total
+length, He and Post \cite{hp} proved that almost all even binary words
+are already shuffle squares.
+
+\subsection{An example at the threshold}
+Use Jandhyala's $U_0$ \cite[Theorem~2]{j}. Its circular zero gaps,
+each followed by a one, are
+\[
+  C=(9,5,0,9,2,1,0,0).
+\]
+Here is a two-cut certificate. The first line separates pieces
+$A,B,C'$ of lengths $7,8,19$ in the original order. Read the second line of the table according
+to the third. The symbols $\RR$ and $\BB$ select the red and blue
+subsequences, respectively.
+\begin{center}
+\begin{tabular}{@{}rl@{}}
+\toprule
+$A\mid B\mid C'$ & \texttt{0000000|00100000|1100000000010010111}\\
+$BAC'$ & \texttt{0010000000000001100000000010010111}\\
+Marking & \texttt{RBRRRRRRRRRRRRRRBBBBBBBBBBRBBRBBBB}\\
+\midrule
+Each copy & \texttt{01000000000000111}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Section~\ref{sec:price} will certify the failure of every rotation by a
+table of small integers. The same table continues to work after many
+changes to the gaps.
+
+\subsection{Outline}
+For six ones we can choose a cut after comparing just three pairs of
+opposite gaps. Two patterns suffice for assigning the ones to the copies.
+For eight or ten ones we cut off a short prefix and rotate the remainder.
+A queue measures the discrepancy left by the prefix. This requires a
+stronger form of the six-one construction that works for an interval
+of initial queue lengths. We give an elementary proof for the unbuffered
+case first, so that the threshold result can be read independently of
+the longer arithmetic check.
+
+\section{Two layouts for six ones}\label{sec:six}
+For a word with $m>0$ ones, read its positions on a circle. List
+the number of zeros just before each one, allowing gaps of length
+zero. A choice of starting gap and a split of this gap recover a
+linear word. The initial and final zero runs of a linear word thus
+contribute to the same circular gap. Rotation and reversal preserve
+the existence of a shuffle-square rotation. Indeed, reversing a
+successful coloring reverses both copies.
+
+Write the six circular gaps as $(s,a,b,c,d,e)$, with $s$ the gap
+to be split. For the moment leave $s$ out, so the interior word starts
+and ends in a one. We seek a coloring of this interior with
+\begin{equation}\label{eq:inside}
+    \text{red word }=X\Z{T},\qquad
+    \text{blue word }=\Z{L}X .
+\end{equation}
+If $L+T\le s$, put $T$ zeros from $s$ at the end in blue and $L$
+at the beginning in red. Split the remaining $s-L-T$ zeros equally
+between the colors at the beginning. This number is even because
+the total length is even and the interior has length $2|X|+L+T$.
+The resulting two subsequences agree.
+
+\newpage
+\subsection{The opposite-pair layout}
+Color the six ones $\RR\RR\RR\BB\BB\BB$ and set $i=\min(a,d)$,
+$j=\min(b,e)$. The entries of the following table count the zeros
+of each color in each gap.
+\begin{center}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+& $a$ & $b$ & $c$ & $d$ & $e$\\
+\midrule
+Red  & $i$ & $j$ & $0$ & $d-i$ & $e-j$\\
+Blue & $a-i$ & $b-j$ & $c$ & $i$ & $j$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Equation~\eqref{eq:inside} holds with $X=1\Z{i}1\Z{j}1$,
+$L=a-i+b-j+c$ and $T=d-i+e-j$. Hence the following test suffices.
+\begin{equation}\tag{D}\label{eq:D}
+       s\ \ge\ c+\abs{a-d}+\abs{b-e}.
+\end{equation}
+
+The same observation settles the smaller even counts. For four ones
+with gaps $(s,a,b,c)$, color the ones $\RR\RR\BB\BB$ and use the
+common gap $\min(a,c)$. The requirement is $s-b\ge|a-c|$.
+Choose the opposite pair with larger absolute difference and start
+at its larger member. For two ones with gaps $(s,a)$ the condition
+is $s\ge a$. A word of zeros alone and of even length is a square.
+
+\subsection{The folded layout}
+For a real $x$ put $x_+=\max(x,0)$. Set
+\[
+  h=\min(a,c),\qquad \ell=a-h,\qquad u=c-h,\qquad t=s-\ell .
+\]
+This time color the ones $\RR\RR\BB\BB\RR\BB$. We will use the
+following sufficient conditions.
+\begin{equation}\tag{F}\label{eq:F}
+ b+e>0,\quad t\ge0,\quad u\le d+e,\quad |b+u-e|\le d+t .
+\end{equation}
+\begin{center}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+& $a$ & $b$ & $c$ & $d$ & $e$\\
+\midrule
+Red  & $h$ & $b-r$ & $u$ & $D$ & $E$\\
+Blue & $\ell$ & $r$ & $h$ & $d-D$ & $e-E$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $L=\ell+r$ and $T=E$. The first internal gap in each copy
+equals $h$. The second internal gaps agree precisely when
+\begin{equation}\label{eq:balance}
+  b-r+u+D=d-D+e-E,\qquad\text{or}\qquad
+  2D-r+E=d+e-b-u.
+\end{equation}
+
+Put $y=d+e-b-u$. If $y\le0$, choose $(D,r,E)=(0,-y,0)$.
+The bounds $u\le d+e$ and $b+u-e\le d+t$ give $r\le b$ and
+$r\le t$. If $y\ge2d$, use $(d,0,y-2d)$. Then $E\le e$, and
+$e-b-u\le d+t$ gives $E\le t$. When both cases apply either
+choice works.
+
+Suppose $0<y<2d$. If $y$ is even take $(y/2,0,0)$. For odd $y$,
+take $((y-1)/2,0,1)$ if $e>0$ and $((y+1)/2,1,0)$ otherwise.
+In the latter case $b>0$. Also $y\equiv t\pmod 2$ by the parity
+of the total zero count, so odd $y$ ensures $t\ge1$.
+Thus every entry is nonnegative, \eqref{eq:balance} holds and
+$r+E\le t$. This completes the construction under \eqref{eq:F}.
+
+\subsection{Why two layouts suffice}
+\begin{lemma}\label{lem:cover}
+If $s+a+b+c+d+e$ is even, some rotation or reflection of the six
+gaps satisfies \eqref{eq:D} or \eqref{eq:F}.
+\end{lemma}
+
+\begin{proof}
+Compare opposite gaps. If one absolute difference is at least the
+sum of the other two, its larger member can be $s$ in \eqref{eq:D}.
+Otherwise all three differences are positive and satisfy the strict
+triangle inequalities. Mark the larger member of each opposite pair.
+The marks alternate or form three consecutive positions. Indeed,
+the eight possible choices consist of the two alternating triples
+and the six cyclic translates of a consecutive triple.
+
+\smallskip\noindent\emph{Alternating marks.}
+Arrange that $s>c$, $d>a$, $b>e$ and $a\le c\le e$. Rotations by two
+places cycle the unmarked positions, and reflection exchanges two of
+them. These operations realize all orders. Define
+$S=s-c$, $A=d-a$, $B=b-e$. Now $\ell=0$, $t=s$ and $u=c-a\le e$.
+Since $b>e$, we have $b+e>0$. The final test in \eqref{eq:F} follows
+from
+\[
+  0\le b+u-e=B+c-a<S+A+c-a=s+d-2a\le s+d .
+\]
+
+\smallskip\noindent\emph{Consecutive marks.}
+Arrange that $s>c$, $a>d$, $b>e$, reflecting if necessary to
+make $c\le e$. Now set $S=s-c$, $A=a-d$ and $B=b-e$.
+Use the applicable row of the next table. A prime refers to the
+new listing. In each row $\ell'=0$ and $b'+e'>0$.
+\begin{center}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Condition & $(s',a',b',c',d',e')$ & $u'$ & Last test in \eqref{eq:F}\\
+\midrule
+$e\le a+s+c$ & $(b,c,d,e,s,a)$ & $e-c$ & $|u'-A|\le s+b$\\
+$e>a+s+c,\ d\le s$ & $(c,d,e,s,a,b)$ & $s-d$ & $|u'-B|\le a+c$\\
+$e>a+s+c,\ d>s$ & $(a,s,e,d,c,b)$ & $d-s$ & $|u'-B|\le a+c$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the first row $u'\le s+a$ by hypothesis. Also $u'<b$ and
+$A<S+B\le s+b$. In the second row $u'\le a+b$ since $b>e>s$.
+The triangle inequalities give
+\[
+ B-u'<a-c,\qquad u'-B<a+c-2d .
+\]
+For the last row $u'<a<b$, hence $u'\le c+b$. Also
+$B<S+A=s-c+a-d<a$. Both $u'$ and $B$ belong to $[0,a)$.
+This establishes all parts of \eqref{eq:F} in each row.
+\end{proof}
+
+Together with the smaller cases, Lemma~\ref{lem:cover} proves the
+lower bound in Theorem~\ref{th:least}. The argument did not require a
+bound on the number of zeros.
+
+
+\section{A certificate excluding every rotation}\label{sec:price}
+
+We use a single certificate both to check Jandhyala's example and to
+produce many other examples with eight ones. For a list
+$g=(g_0,\dots,g_7)$ of nonnegative integers, put
+\[
+  w(g)=0^{g_0}1\,0^{g_1}1\cdots 0^{g_7}1 .
+\]
+Recall $C=(9,5,0,9,2,1,0,0)$. We first show that $w(g)$ has no
+shuffle-square rotation in a neighborhood of each dilation of $C$.
+
+\begin{prop}\label{prop:barrier}
+If $k$ is a positive integer and
+\begin{equation}\label{eq:cone}
+       \sum_{i=0}^7 |g_i-kC_i| < k ,
+\end{equation}
+then no rotation of $w(g)$ is a shuffle square.
+\end{prop}
+
+\begin{proof}
+Suppose some rotation has two identical subsequences. Match the first
+letter of one to the first of the other, the second to the second,
+and so on. In each pair color the earlier position red and the later
+position blue. The two words still agree, because the coordinatewise
+minima and maxima of two strictly increasing sequences are strictly
+increasing. In particular every prefix of the eight marked ones
+has at least as many red as blue ones. There are fourteen possible
+markings, listed in Table~\ref{tab:prices}.
+
+For a vector $p=(p_0,\ldots,p_4)$, assign a red zero the score $p_i$
+if exactly $i$ red ones precede it. Assign a blue zero the score
+$-p_j$ if exactly $j$ blue ones precede it. In equal copies the total
+score is zero, since there are equally many zeros in corresponding
+gaps of the copies.
+
+Suppose the rotation starts in gap $h$, allowing either endpoint.
+For $1\le t\le7$, let $i_t,j_t$ count the red and blue ones among
+the first $t$ marks. In gap $h+t$ each zero scores at most
+$\max(p_{i_t},-p_{j_t})$. A zero in the split gap scores at most
+$\max(|p_0|,|p_4|)$, whichever side of the split it lies on.
+Thus a necessary condition, with subscripts on $g$ taken modulo eight, is
+\begin{equation}\label{eq:maximum}
+  0\le M_{h,p}(g):=
+  g_h\max(|p_0|,|p_4|)
+    +\sum_{t=1}^7 g_{h+t}\max(p_{i_t},-p_{j_t}).
+\end{equation}
+
+The following eight vectors suffice. A sign alone denotes $+1$ or $-1$.
+\[
+\begin{array}{c@{\quad}ccccc@{\qquad\qquad}c@{\quad}ccccc}
+1 &+&-&-&+&- &5 &-&0&0&+&-\\
+2 &+&+&+&-&- &6 &+&-&0&-&-\\
+3 &0&+&-&0&0 &7 &+&+&-&-&-\\
+4 &0&0&+&-&0 &8 &0&0&+&-&-
+\end{array}
+\]
+For every marking and starting gap, the corresponding entry of
+Table~\ref{tab:prices} selects a vector for which $M_{h,p}(C)\le-1$.
+For example, the first entry selects vector 6 and gives
+$9-5-9-2+1=-6$. Every entry can be checked by the same weighted sum.
+
+\begin{table}[htbp]
+\centering\small
+\caption{A price vector for each marking and starting gap $h$.
+Each entry is an index in the list of eight vectors.}
+\label{tab:prices}
+\begin{tabular}{@{}l*{8}{c}@{}}
+\toprule
+Marking & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7\\
+\midrule
+\texttt{RRRRBBBB}&6&1&1&2&1&2&2&1\\
+\texttt{RRRBRBBB}&6&1&1&2&2&2&2&1\\
+\texttt{RRRBBRBB}&4&1&1&2&2&2&2&1\\
+\texttt{RRRBBBRB}&4&1&1&4&2&2&2&1\\
+\texttt{RRBRRBBB}&3&1&1&2&2&2&3&1\\
+\texttt{RRBRBRBB}&3&1&1&2&2&2&7&1\\
+\texttt{RRBRBBRB}&3&1&1&4&2&3&7&1\\
+\texttt{RRBBRRBB}&3&1&1&2&5&5&7&1\\
+\texttt{RRBBRBRB}&3&1&1&4&5&3&7&1\\
+\texttt{RBRRRBBB}&3&5&1&2&2&2&5&8\\
+\texttt{RBRRBRBB}&3&5&1&2&2&2&4&4\\
+\texttt{RBRRBBRB}&3&5&1&4&2&3&4&4\\
+\texttt{RBRBRRBB}&3&5&1&2&5&5&4&6\\
+\texttt{RBRBRBRB}&3&5&1&4&5&3&4&6\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Each coefficient of $M_{h,p}$ belongs to $[-1,1]$. With the vector
+selected for the purported coloring, we obtain
+\[
+   M_{h,p}(g)\le k M_{h,p}(C)+\sum_i |g_i-kC_i| <0 .
+\]
+This contradicts \eqref{eq:maximum}.
+\end{proof}
+
+Taking $g=C$ and $k=1$ proves that $U_0$ has no shuffle-square
+rotation. It has 26 zeros and eight ones. This completes the proof
+of Theorem~\ref{th:least}. The price test proves more than scaling
+alone. For instance, take $k=4r$ with $r$ positive and even, and
+add $r$ zeros to each of the three vanishing gaps. Condition
+\eqref{eq:cone} still holds, even though no two ones remain adjacent.
+
+\subsection{Counting at a fixed length}\label{sec:count}
+We prove Theorem~\ref{th:many} using Theorem~\ref{th:ten}, which
+will be proved independently below. Set $k=\lfloor N/26\rfloor$
+and $\delta=N-26k$, so $k\ge12r+25$ and $0\le\delta\le25$. Choose
+$v_0,\ldots,v_7$ independently from $\{0,\ldots,r-1\}$. Start at
+$kC$ and make the following changes.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Gap indices & Change in gap $i$ & Total magnitude on the group\\
+\midrule
+$1,3,4,5$ & $-v_i$ & $A=v_1+v_3+v_4+v_5$\\
+$2,6,7$ & $r+v_i$ & $B=3r+v_2+v_6+v_7$\\
+$0$ & $\delta+A-B$ & $|\delta+A-B|$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The new gap list $g$ sums to $N$. Every gap is at least $r$.
+Indeed, a positive entry with index other than zero starts at
+least at $k$ and loses at most $r-1$, while $g_0\ge 9k-6r+3$.
+The total change is
+\[
+  |\delta+A-B|+A+B
+   =\max(\delta+2A,2B-\delta)<k
+\]
+because $A\le4(r-1)$ and $B\le6r-3$. Hence Proposition~\ref{prop:barrier}
+excludes every rotation.
+
+Finally move $v_0$ zeros from the beginning of $w(g)$ to the end.
+The circular gaps do not change. The trailing zero count recovers
+$v_0$ and the seven internal gaps recover the seven remaining parameters.
+This gives $r^8$ distinct linear words. Each needs at least two cuts,
+and Theorem~\ref{th:ten} bounds the distance above by two.
+This proves Theorem~\ref{th:many}.
+
+For \eqref{eq:density} put $r=\lfloor(N-650)/312\rfloor$ for
+sufficiently large even $N$. The ratio $r/N$ tends to $1/312$,
+and $\binom{N+8}{8}/N^8$ tends to $1/8!$. Dividing the finite lower
+bound by the number of possible choices for the eight one positions
+gives the claimed lower limit.
+
+
+\section{Rotations with an initial queue}\label{sec:queue}
+We turn to Theorem~\ref{th:ten}. The problem with simply dividing
+a word into groups of six or fewer ones is that each group might
+require its own rotation. We want to spend one cut to separate a
+prefix $P$ and just one more to rotate the rest $V$. We can do so
+if a suitable rotation of $V$ absorbs a discrepancy left by $P$.
+
+\subsection{The queue interpretation}
+Use the queue characterization of Buss and Soltys \cite{bs}. Read
+the word from left to right. At each position either append the letter
+at the rear of a queue, or remove the front letter if it agrees with
+the one being read. Write $Q\xrightarrow{W}Q'$ when some choices
+lead from $Q$ to $Q'$ while reading $W$. Write $\varepsilon$ for the
+empty word and $W^R$ for reversal.
+
+\begin{lemma}\label{lem:queue}
+We have $Q\xrightarrow{W}\varepsilon$ exactly when $W$ is a shuffle
+of $X$ and $QX$ for some word $X$. Reversing a run gives
+$(Q')^R\xrightarrow{W^R}Q^R$.
+\end{lemma}
+
+\begin{proof}
+The pushed letters spell $X$. The removed letters must spell the
+initial queue followed by $X$. Conversely, use a coloring with red
+word $X$ and blue word $QX$. Induct on the length of $W$.
+A first red letter $a$ means $X=aY$. Push $a$ and continue with the
+shuffle of $Y$ and $QaY$. A first blue letter when $Q$ is nonempty
+can be removed from its front. If $Q$ is empty and the first letter
+is blue, interchange colors and apply the red case. The empty word
+forces $Q=X=\varepsilon$. For reversal, read the moves backwards
+with the queue reversed at every step. A push becomes a removal and
+a removal becomes a push.
+\end{proof}
+
+Call $q\ge0$ \emph{admissible} for $V$ if some rotation $V'$ satisfies
+$\Z{q}\xrightarrow{V'}\varepsilon$. In this definition $V$ may have
+an odd number of zeros. The admissible $q$ have the same parity as
+the zero count of $V$.
+
+\begin{lemma}\label{lem:glue}
+Let $W=PV$. Either of the following conditions implies $\cuts(W)\le2$.
+\begin{enumerate}
+\item $\varepsilon\xrightarrow{P}\Z{q}$ and $q$ is admissible for $V$.
+\item $\Z{q}\xrightarrow{P}\varepsilon$ and $q$ is admissible for $V^R$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+In the first case write $V=BC$ with $\Z{q}\xrightarrow{CB}\varepsilon$.
+Then $PCB$ has an empty-to-empty run. In the second case the reverse
+of a successful rotation of $V^R$ is a rotation $CB$ of $V=BC$.
+It produces $\Z{q}$ from the empty queue. Now $CBP$ succeeds.
+Both orders are permutations of the three pieces $P,B,C$.
+\end{proof}
+
+\subsection{How to split the starting gap}
+Suppose the interior in \eqref{eq:inside} has excesses $L,T$ and the
+starting gap has length $s$. We want the blue subsequence to be
+$\Z{q}$ followed by the red subsequence. Put $T$ zeros at the end in
+blue. Use the rest at the beginning, with counts
+\begin{equation}\label{eq:split}
+      i=\frac{s+L-q-T}{2}\quad\text{in red},\qquad
+      j=\frac{s+q-L-T}{2}\quad\text{in blue}.
+\end{equation}
+Indeed, $i+j+T=s$ and $j+L=q+i$. The parity rule makes both
+counts integral, since the total number of zeros has the parity
+of $s+L+T$. Nonnegativity is equivalent to
+\begin{equation}\tag{J}\label{eq:J}
+                L+T\le s+q,\qquad q+T\le s+L .
+\end{equation}
+By Lemma~\ref{lem:queue} these conditions guarantee admissibility.
+
+\begin{lemma}[Admissible intervals]\label{lem:intervals}
+Suppose a circle with four or six ones contains $S$ zeros. For four
+ones let $m$ be its smallest gap. For six let $m$ be its smallest
+sum of two neighboring gaps. Every $q$ with
+\[
+           0\le q\le S-2m,\qquad q\equiv S\pmod 2
+\]
+is admissible, in either reading direction.
+\end{lemma}
+
+The endpoint $S-2m$ is at least the sum of any two distinct gaps for
+four ones, and at least the sum of any two adjacent gaps for six ones.
+For four, the two unused gaps each have size at least $m$. For six,
+partition the unused four gaps into two adjacent pairs. In either
+case reversal preserves the bound. If parity requires $q=1$, the
+endpoint is odd and nonnegative, so it is at least one.
+
+\begin{proof}[Proof for four ones]
+For circular gaps $(s,a,b,c)$ take the $\RR\RR\BB\BB$ layout with
+$L=b+\pos{a-c}$ and $T=\pos{c-a}$. Put $H=(S-q)/2$.
+The two tests in \eqref{eq:J} simplify to
+\[
+             c\le H\le s+\min(a,c).
+\]
+Since $m\le H$, at least one gap is at most $H$. If any gap exceeds
+$H$, take $s$ at a transition from a gap at most $H$ to one exceeding
+$H$. Otherwise all gaps are at most $H$. Two disjoint adjacent pairs
+cannot both have sums below $H$ because their sums add to $S\ge2H$.
+Thus at most two of the four adjacent pairs are deficient, and if
+there are two they share a gap. Some gap $s$ is incident to no
+deficient pair. This proves both inequalities.
+\end{proof}
+
+\subsection{Six ones and the integer interval test}\label{sec:interval}
+For a listing $(s,a,b,c,d,e)$ there are three tests. The first is
+the opposite-pair layout, denoted $\Dtest$. Substitute
+\[
+ L=c+\pos{a-d}+\pos{b-e},\qquad T=\pos{d-a}+\pos{e-b}
+\]
+in \eqref{eq:J}. The other two tests use the folded layout in its
+forward and reflected forms. We give their precise inequalities so
+that the finite arithmetic check below can be reproduced.
+
+For the forward test $\Ftest$, put
+\[
+    \ell=\pos{a-c},\qquad u=\pos{c-a},\qquad
+    v=b+u-d-e .
+\]
+In the folded table write $z=v+2D$, $r=z_+$, $E=(-z)_+$.
+Equation~\eqref{eq:balance} now holds identically. The conditions
+$0\le D\le d$, $r\le b$, $E\le e$ become
+\[
+ v\le z\le v+2d,\qquad -e\le z\le b,\qquad z\equiv v\pmod 2.
+\]
+Substituting $L=\ell+r$ and $T=E$ into \eqref{eq:J} leaves
+$\ell+|z|\le s+q$ and $z\ge q-s-\ell$.
+
+For the reflected test $\Gtest$, reverse the interior first. That is,
+replace $(a,b,c,d,e)$ by $(e,d,c,b,a)$ \emph{before} computing
+$\ell,u,v$ and using the next table. Reversing both copies back and
+interchanging the colors exchanges the excesses. Now $L=E$ and
+$T=\ell+r$, so the second inequality in \eqref{eq:J} becomes
+$z\le s-\ell-q$.
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Test & Lower endpoints for $z$ & Upper endpoints for $z$\\
+\midrule
+$\Ftest$ & $v,\ -e,\ \ell-s-q,\ q-s-\ell$ & $v+2d,\ b,\ s+q-\ell$\\
+$\Gtest$ & $v,\ -e,\ \ell-s-q$ & $v+2d,\ b,\ s-\ell-q$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In each row require $b+e>0$ and every lower endpoint to be at most
+every upper endpoint. These tests are sufficient over the integers.
+Indeed $v\equiv s+q+\ell\pmod2$ by the parity of $S+q$. All
+endpoints except possibly $-e$ and $b$ therefore have the parity
+of $v$. An interval of positive length with integer endpoints contains
+an integer of either parity. For a singleton of the wrong parity its
+two defining endpoints would have to be $-e=b$, which $b+e>0$
+excludes. Thus $D=(z-v)/2$ is available in both rows.
+
+\begin{proof}[Proof of Lemma~\ref{lem:intervals} for six ones]
+Rotate until $d+e=m$. The minimum condition and the upper bound on
+$q$ give exactly the following inequalities, in addition to
+nonnegativity.
+\begin{align}
+  q+d+e&\le s+a+b+c,\qquad d+e\le\min(s+a,a+b,b+c),
+  \notag\\
+  e&\le c,\qquad d\le s .\label{eq:common}
+\end{align}
+Use subscript $i$ to mean a left rotation of the six gaps by $i$
+positions, followed by the indicated test. The next table is a finite
+cover. In each row at least one listed test succeeds.
+\begin{center}
+\begin{tabular}{@{}llr@{}}
+\toprule
+Additional comparisons & Tests, in verification order & Branches\\
+\midrule
+$d\le a,\ e\le b,\ c<s$ & $\Dtest_0,\ \Ftest_1,\ \Gtest_2,\ \Ftest_2,\ \Ftest_4,\ \Gtest_5$ & 727\\
+$d\le a,\ e\le b,\ c=s$ & $\Dtest_0,\ \Dtest_1,\ \Dtest_2$ & 33\\
+$d\le a,\ e\le b,\ s<c$ & $\Dtest_0,\ \Dtest_1,\ \Dtest_3,\ \Gtest_2,\ \Ftest_3,\ \Ftest_4$ & 1133\\
+$a\le d,\ e\le b$ & $\Dtest_0,\ \Dtest_2,\ \Dtest_3,\ \Ftest_4,\ \Gtest_2$ & 267\\
+$d\le a,\ b\le e$ & $\Dtest_0,\ \Dtest_1,\ \Dtest_3,\ \Ftest_1,\ \Gtest_5$ & 401\\
+\bottomrule
+\end{tabular}
+\end{center}
+The rows cover because $d+e\le a+b$. To illustrate the second row,
+set $A=a-d$ and $B=b-e$, both nonnegative. Test $\Dtest_0$ succeeds if $q\ge A+B$:
+its other inequality is the first in \eqref{eq:common}.
+For $q<A+B$, consider the following two cases.
+If $q\ge B-A$, then $\Dtest_1$ works since
+$d+B\le a+q$ and $q<A+B\le a+d+B$.
+If $q<B-A$, then $\Dtest_2$ works since $e+A<b$ and
+$q+A<B\le b+e$. These are the two inequalities of \eqref{eq:J}
+with the corresponding excesses.
+
+Here is the complete arithmetic verification procedure for all five
+rows. Begin with \eqref{eq:common}, nonnegativity and the row's
+comparisons. For each successive test, branch on each possible
+failed inequality. For $\Dtest$ expand the sum of two absolute
+values as a maximum of four signed sums. For $\Ftest$ and $\Gtest$
+first branch on $a\ge c$ or $c\ge a$ in the working order.
+The tests are then just $b+e>0$ and all lower--upper comparisons.
+
+Discard an inconsistent branch as soon as possible. To check for
+inconsistency, eliminate variables by pairing each lower bound with
+each upper bound, using a strict comparison if either bound is
+strict. Keep inequalities not involving the eliminated variable.
+A strict inequality $0>0$ closes the branch. This is Fourier--Motzkin
+elimination over the reals, so it also excludes every integer
+solution. The last column counts the branches closed in this way,
+including inconsistent choices of sign. No branch survives all
+tests. The check is reproduced by \nom{tools/intervals.py} using
+only integer addition, multiplication, comparison and exact division.
+
+Independently, \refcode{Lean/Region.lean}{Region.lean} verifies the
+five rows with the same sets of tests, using explicit rounded choices
+for $D$ certified in \refcode{Lean/Criteria.lean}{Criteria.lean}.
+Neither verification bounds the sizes of the gaps.
+\end{proof}
+
+
+\section{Two cuts with at most ten occurrences}\label{sec:ends}
+Call a prefix $P$ \emph{linked to $q$} if it either produces
+$\Z{q}$ from the empty queue or consumes $\Z{q}$ and leaves the
+queue empty. In either direction its zero count is congruent to
+$q$ modulo two, since each step reading a zero adds or removes one
+zero. Thus when $W=PV$ is even, $q$ has the required parity for $V$.
+We may also start from the other end of $W$, since reversal preserves
+cutting distance. In this section lower-case variables denote
+\emph{linear} zero gaps, including the two end gaps.
+
+\subsection{Eight ones}
+Write $W=0^a1\,0^b1\cdots 0^h1\,0^i$. Choose the direction so that
+$b\le h$ and take $P=0^a1\,0^b1$. If $a\le b$, push $0^a1$, pop
+the next $a$ zeros, push the remaining $b-a$ zeros and pop a one.
+This produces $q=b-a\le h$. If $a>b$, take $q=(a-b)\bmod 2$.
+Starting with $0^q$, pop the first $q$ zeros and match the next
+$a-b-q$ zeros in pairs. The rest of the prefix is $(0^b1)^2$, so
+the queue can finish empty.
+
+The remaining six ones have circular gaps $(i+c,d,e,f,g,h)$.
+Their admissible interval covers $h$ as an upper bound and also
+covers 1 when the parity is odd. Lemmas~\ref{lem:glue}
+and~\ref{lem:intervals} give the two cuts.
+
+\subsection{A prefix with four ones}
+\begin{lemma}\label{lem:link}
+Let $P=0^a1\,0^b1\,0^c1\,0^d1$. Unless
+\begin{equation}\label{eq:exception}
+  a\text{ is odd},\qquad b=c=0,\qquad d>0 ,
+\end{equation}
+$P$ is linked to some $q\le\max(1,c+\max(b,d))$.
+\end{lemma}
+
+\begin{proof}
+Color the marks $\RR\RR\BB\BB$. For $0\le j\le\min(b,d)$ and
+$0\le u\le c$, put $j,c-u,d-j$ red zeros into $b,c,d$ respectively.
+In \eqref{eq:inside} we have
+\[
+  X=1\Z{j}1,\qquad L=b-j+u,\quad T=c-u+d-j .
+\]
+When $L\le a$ and $a-L$ is even, put $L$ red zeros at the start
+and share the other $a-L$ zeros equally. Red then spells the blue
+word followed by $\Z{T}$. Reversing the word and applying
+Lemma~\ref{lem:queue} shows that $P$ produces $\Z{T}$.
+If $T=0$, a link consuming $\Z{q}$ is possible whenever
+$|q-L|\le a$ and $a+L+q$ is even. This is \eqref{eq:split} with
+$s=a$, with no trailing zeros required.
+
+Begin with $j=\min(b,d)$. If $a<b-j$, then $j=d$.
+Choose $u=c$ to make $T=0$ and consume $q=b-j+c-a$.
+Otherwise take $u=0$, so $L=b-j\le a$. If $a-L$ is even we
+are done. For odd $a-L$ there is room to increase $L$ by one.
+If $c>0$, set $u=1$. If $c=d=0$, consume $q=1$ instead.
+If $c=0$ and $d>0$, decrease $j$ by one when $j>0$, producing
+$q=d-j+1$ with $j$ denoting its original value.
+The sole leftover case has $j=0$, hence $b=0$ and $a$ odd, as in
+\eqref{eq:exception}. Each displayed $q$ or outgoing $T$ satisfies
+the stated bound.
+\end{proof}
+
+\subsection{Ten ones}
+Write the eleven successive zero counts as $(a,b,c,d,e,f,g,h,i,j,k)$.
+Call the left end exceptional when \eqref{eq:exception} holds,
+and apply the same definition to $(k,j,i,h)$ at the right end.
+Compare
+\[
+              M_L=c+\max(b,d),\qquad M_R=i+\max(h,j).
+\]
+
+\paragraph{Neither end is exceptional.}
+Assume $M_L\le M_R$ by reversal. Use the prefix of four ones and
+Lemma~\ref{lem:link}. The remaining six ones have circular gaps
+$(k+e,f,g,h,i,j)$. Their interval bound is at least both $h+i$
+and $i+j$, hence at least $M_R$. Apply Lemma~\ref{lem:glue} as
+in the eight-one case.
+
+\paragraph{The left end is exceptional.}
+Now $b=c=0$, $a$ is odd and $d>0$. We first record a useful run.
+Pair the first $a-1$ zeros and push the next zero and three ones.
+Pop that zero at the first opportunity in gap $d$. Push the
+remaining zeros in $d$ and those in $e,f$, popping a one at each
+of marks four, five and six. The queue just after the fifth one
+is $1\Z{d-1+e}$ and just after the sixth it is $\Z{d-1+e+f}$.
+
+Suppose the right end is ordinary. If $M_R\le a+d+e+f+g$, start
+at the right with four ones. In the remaining six, the two adjacent
+empty gaps make the admissible upper endpoint the entire zero count
+$a+d+e+f+g$. Otherwise start with the run through the first six ones.
+The remaining four have circular gaps $(k+g,h,i,j)$. Their interval
+bound is at least $M_R>a+d+e+f+g\ge d-1+e+f$, as required.
+
+\paragraph{Both ends are exceptional.}
+Here $i=j=0$. Reverse if needed so that $d+e\le h+g$.
+If $d-1+e+f\le g+h+k$, the six-one run works again. Indeed the four
+remaining gaps are $(k+g,h,0,0)$ and their minimum is zero.
+
+In the last case $g+h+k<d-1+e+f$. Cut after the fifth and ninth
+ones. Exchange the last two pieces. The queue after the first piece
+is $1\Z{d-1+e}$. The tenth one, now next, removes its initial one.
+The unread word is
+\[
+                  0^{k+f}1\,0^g1\,0^h11.
+\]
+It must consume $q=d-1+e$ zeros. The four-one coloring of
+Lemma~\ref{lem:link} with $j=0$ and $u=h$ gives $L=g+h$ and $T=0$.
+We have $q\le L$ and $L<q+k+f$, so $|q-L|\le k+f$. Also
+$k+f+L+q$ is even, since $a$ is odd and $W$ has even zero count.
+The required final run follows without a further cut.
+
+This exhausts the ten-one case. Together with the results for eight
+and for at most six ones it gives the assertion whenever the number
+of ones is at most ten. Exchanging 0 and 1 proves
+Theorem~\ref{th:ten} in full.
+
+
+\section{Checking cuts without expanding zero runs}\label{sec:match}
+The gap representation also gives an exact algorithm for checking
+examples. We include the argument to explain the accompanying solver.
+None of the preceding proofs invokes this program.
+
+\subsection{Fixing the order and coloring of the ones}
+Take a linear word with $2m$ ones. Mark $m$ of them red and the rest blue.
+For a zero at position $i$, let $R_i,B_i$ count preceding red and
+blue ones. If the zero receives color red, it contributes to gap
+$R_i$ in that copy, where gap zero precedes the first one.
+The other choice contributes to gap $B_i$ in blue.
+
+\begin{prop}\label{prop:matching}
+On the zero positions join distinct $i,j$ if $R_i=B_j$ or $R_j=B_i$.
+The marking extends to a shuffle square if and only if this graph
+has a perfect matching.
+\end{prop}
+\begin{proof}
+A successful coloring pairs each red zero with the corresponding
+blue zero in the same gap. Conversely, for each matching edge choose
+one of its witnessing equalities and color its two ends accordingly.
+Every gap has equal zero counts in both copies, so the two words agree.
+\end{proof}
+
+There is an instructive distinction between the matching criterion
+and the score argument of Section~\ref{sec:price}. Without a split
+gap, the price condition is
+\begin{equation}\label{eq:prices}
+       \sum_i\max(p_{R_i},-p_{B_i})\ge0
+       \quad\text{for all }p\in\{-1,0,1\}^{m+1}.
+\end{equation}
+It is equivalent to a permutation of zero positions taking each
+position to a compatible one, now allowing $i$ to be its own partner
+if $R_i=B_i$. Indeed, given such a permutation, the two summands
+associated with a position and its image sum to at least zero. Sum
+over the permutation.
+
+Conversely, for a set $I$ of zero positions let $N(I)$ consist of
+the positions compatible with some member of $I$, including allowed
+self-pairs. Write $R(I)=\{R_i:i\in I\}$ and similarly $B(I)$. Set
+$p_k=\mathbf{1}_{k\in B(I)}-\mathbf{1}_{k\in R(I)}$.
+Each summand in \eqref{eq:prices} is at most
+$\mathbf{1}_{i\in N(I)}-\mathbf{1}_{i\in I}$. For example, the
+positive indicator in $p_{R_i}$ implies membership in $N(I)$ and
+the subtracted indicator equals one whenever $i\in I$. The same
+bounds hold for $-p_{B_i}$. Thus $\card{N(I)}\ge\card I$.
+Hall's theorem \cite{hall} applied to two copies of the zero positions
+gives the permutation. In $0110$ with one mark of each color the two
+zeros can each pair with themselves, yet cannot pair with one another.
+Consequently the price condition alone does not certify a square
+for a fixed arrangement.
+
+\subsection{Searching over cuts}
+\begin{prop}\label{prop:algorithm}
+Given the $2m+1$ zero counts of a linear word with $2m$ ones, the
+existence of a rearrangement with at most two cuts can be decided in
+$2^{O(m)}\operatorname{poly}(\log(n+2))$ bit operations, where $n$
+is the total length. The cuts and a compressed coloring can be
+recovered within the same bound.
+\end{prop}
+\begin{proof}
+Choose how many ones belong to each of the three pieces, their
+permutation, and a balanced marking of the rearranged ones. This
+gives at most $6\binom{2m+2}{2}\binom{2m}{m}$ plans.
+For a fixed plan, each original zero gap is a type. Each zero of
+that type can go to any piece intersecting the gap, including a piece
+containing no ones between two cuts in the same gap. Its destination
+piece fixes its new rank pair $(R,B)$.
+
+Two distinct zero positions are compatible if some allowed pair of
+destinations meets the test in Proposition~\ref{prop:matching}.
+This works simultaneously for the whole matching. In a split gap,
+collect the zeros assigned to each piece and put the groups in the
+original piece order. Their sizes specify the cuts. Zeros within a
+gap are interchangeable, so grouping them this way has no effect on
+the ranks or the counts in either copy.
+
+The expanded graph has at most $2m+1$ types. Within each type the
+vertices form either a clique or an independent set, and between
+two types the adjacency is complete or empty. To apply Tutte's
+theorem \cite{tutte}, it suffices to check deletions of entire types.
+Indeed, suppose deleting a set $U$ leaves more than $\card U$ odd
+components. If some type is partially deleted, restore a vertex of
+it. Its remaining neighbors, if any, lie in a single component
+because a vertex of the same type survived. The odd-component count
+therefore drops by at most one, while the deletion size drops by one.
+A violation persists. Repeat until each type is wholly deleted or
+wholly present.
+
+Enumerate the subsets of types to retain, ignoring types of size zero.
+An isolated independent type contributes its full size to the odd
+count. In every other component use the parity of the sum of its
+type sizes. All of these tests use only arithmetic on the gap
+lengths and a graph of $O(m+1)$ vertices.
+
+For a feasible plan process each compatible pair of types, allowing
+two vertices of one clique. Reserve as many such edges as possible
+while leaving a feasible residual instance. Feasibility is monotone
+in the reserved multiplicity, since removed pairs can be added back.
+Binary search therefore costs $O(\log(n+2))$ tests per type pair.
+Once a multiplicity is maximal, no residual perfect matching can use
+another edge of this type pair. Subsequent reservations preserve that
+property, as they can be added back to any residual matching.
+Consequently all vertices are matched when the list is exhausted.
+Recording the destinations and colors for each multiplicity gives
+the compressed certificate and proves the complexity bound.
+\end{proof}
+
+
+\section{Verification and scope}\label{sec:verify}
+The formal proofs use Lean 4.33.1 with the matching Mathlib release.
+The following links point to the checked source snapshot. It records
+the general conjecture as a proposition, with no supplied proof.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Claim & Entry point in the source\\
+\midrule
+Theorem~\ref{th:least}, lower bound &
+ \refcode{Lean/Marks.lean}{Marks.lean}, \nom{at\_most\_six}\\
+Theorem~\ref{th:least}, exact minimum &
+ \refcode{Lean/Minimum.lean}{Minimum.lean}, \nom{minimum\_ones}\\
+Proposition~\ref{prop:barrier} &
+ \refcode{Lean/Sparse.lean}{Sparse.lean}, \nom{neighborhood}\\
+Lemma~\ref{lem:intervals}, six ones &
+ \refcode{Lean/Coverage.lean}{Coverage.lean}, \nom{interval\_six}\\
+Theorem~\ref{th:ten} &
+ \refcode{Lean/GoalTen.lean}{GoalTen.lean}, \nom{goal\_ten}\\
+Theorem~\ref{th:many} &
+ \refcode{Lean/Many.lean}{Many.lean}, \nom{abundant}\\
+\bottomrule
+\end{tabular}
+\end{center}
+For Theorem~\ref{th:least} there is also a single file
+\refcode{standalone/EightOnes.lean}{EightOnes.lean} importing only
+Mathlib. It proves the lower bound by the two layouts and checks
+the upper witness by queue reachability. For Proposition~\ref{prop:barrier}
+the formal proof checks all 70 balanced markings for each starting
+gap using sixteen candidate vectors. Table~\ref{tab:prices} is a
+shorter certificate that uses the earlier-endpoint convention.
+
+The formalized assertions are the finite theorems, including the
+count in Theorem~\ref{th:many}, for unbounded input lengths.
+Equation~\eqref{eq:density} follows by the limit computation above.
+Section~\ref{sec:match} gives a mathematical analysis of the solver.
+The executable solver and its running time have not been formalized.
+A separate \href{https://github.com/lefttosolve2/open-math-agents/pull/373937}{reduction}
+studies two open conditions for the general conjecture. The theorems
+in this paper do not assume them.
+
+\newpage
+\subsection*{Reproduction}
+The \href{https://github.com/djinyus/two-cuts-eight-ones}{public repository}
+contains the sources, the pinned dependencies and a guide to
+checking the definitions. With the Lean toolchain manager
+\href{https://github.com/leanprover/elan}{elan} and Python 3.10 or
+later, run the following from the root of a clean checkout.
+\begin{quote}\small
+\begin{verbatim}
+lake exe cache get
+python3 verify.py
+python3 tools/check_paper.py
+python3 tools/controls.py
+\end{verbatim}
+\end{quote}
+The first command obtains compiled Mathlib dependencies.
+The second compiles the project and the standalone proof and checks
+the listed dependencies of the results. Only \nom{propext},
+\nom{Classical.choice} and \nom{Quot.sound} occur. The third checks
+the example, the price table and the five arithmetic regions directly
+against the manuscript. The last regenerates two auxiliary tables,
+compares the solver with literal queue simulation in 23,178 cases and
+tests 1,200 fixed plans. The Python checks use only the standard
+library. An optional Z3 script gives a second check of the integer
+interval calculation.
+
+\smallskip\noindent\lab{Provenance and review status.}
+The work arose from the \href{https://lefttosolve.com/p/shuffle-square-two-cuts}{Left to Solve
+two-cut problem}. Its position-based Lean statement is due to the
+contributor \nom{nlhoahiep}. Earlier project notes by \nom{vavo}
+discussed queue matching and bounds in terms of runs.
+Jandhyala supplied the question and the example $U_0$.
+OpenAI Codex (GPT-6) developed the arguments, generated the formal
+proofs and verification programs, and prepared this manuscript.
+The formal proofs
+were compiled and the computational checks run locally. This research
+preprint awaits independent review.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{bs}
+S. Buss and M. Soltys.
+\href{https://doi.org/10.1016/j.jcss.2013.11.002}{Unshuffling a square is NP-hard}.
+\emph{Journal of Computer and System Sciences} \textbf{80} (2014), 766--776.
+
+\bibitem{gpp}
+J. Grytczuk, B. Pawlik and M. Pleszczy\'nski.
+\emph{Variations on shuffle squares}.
+\href{https://arxiv.org/abs/2308.13882v2}{arXiv:2308.13882v2}, 2024.
+
+\bibitem{gpr}
+J. Grytczuk, B. Pawlik and A. Ruci\'nski.
+\emph{Shuffle squares and ordered nest-free graphs}.
+\href{https://arxiv.org/abs/2503.22043v2}{arXiv:2503.22043v2}, 2025, \S6.3.
+
+\bibitem{hall}
+P. Hall. \href{https://doi.org/10.1112/jlms/s1-10.37.26}{On representatives of subsets}.
+\emph{Journal of the London Mathematical Society} \textbf{10} (1935), 26--30.
+
+\bibitem{hp}
+X. He and L. Post.
+\emph{Asymptotically half of binary words are shuffle squares}.
+\href{https://arxiv.org/abs/2512.12077}{arXiv:2512.12077}, 2025.
+
+\bibitem{j}
+V. Jandhyala.
+\emph{Shuffle anti-squares of every even length from 24}.
+\href{https://hexagonmath.org/pdf/2612.02602v1\#page=8}{Hexagon 2612.02602v1},
+2026, Remark~5, p.~8.
+See also \href{https://doi.org/10.5281/zenodo.24372234}{Zenodo 24372234}.
+
+\bibitem{tutte}
+W. T. Tutte.
+\href{https://doi.org/10.1112/jlms/s1-22.2.107}{The factorization of linear graphs}.
+\emph{Journal of the London Mathematical Society} \textbf{22} (1947), 107--111.
+\end{thebibliography}
+\end{document}

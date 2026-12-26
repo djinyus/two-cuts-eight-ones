@@ -4,6 +4,8 @@ The proof scripts have been run locally. This guide separates the mathematical q
 
 ## 1. The question and the formal target
 
+For the shortest review path, read Sections 1–3 of the [preprint](paper/TwoCuts.pdf) alongside the [standalone formalization](standalone/EightOnes.lean). The lower bound is independent of the later interval calculation. The paper rules out all rotations of the example by a table of inequalities, while the standalone file checks the same word by a finite queue test.
+
 Read [Jandhyala, Remark 5](https://hexagonmath.org/pdf/2612.02602v1#page=8). The variable being minimized is the number of ones. The total word length is unrestricted. In [the single file](standalone/EightOnes.lean) check these points.
 
 - `Weave` consumes each letter exactly once and preserves order in each of two subsequences.
@@ -23,6 +25,8 @@ Read [Patterns](Lean/Patterns.lean), [Arithmetic](Lean/Arithmetic.lean), [Cases]
 - The upper witness is checked by a separate finite queue test. The negative result needs the implication from a successful weave to a successful test. A possible false positive would not certify a negative witness.
 
 ## 3. The unrestricted-length subcase
+
+Sections 4–5 of the preprint treat the case in which either letter occurs at most ten times. To reproduce the finite check in Section 4.3, run `python3 tools/check_paper.py`. Check the reversal in the reflected test before comparing its endpoints with [the arithmetic verifier](tools/intervals.py).
 
 Read [Coverage](Lean/Coverage.lean) for the universal six-mark arithmetic cover, [FourLink](Lean/FourLink.lean) for the exceptional prefix, and [Ten](Lean/Ten.lean) for the case split. Check the fifth-mark cut when both ends are exceptional. [GoalTen](Lean/GoalTen.lean) supplies the permutation of three actual pieces.
 
