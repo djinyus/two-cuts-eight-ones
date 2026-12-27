@@ -22,6 +22,10 @@ Cutting once permits any rotation. Cutting twice permits any permutation of thre
 
 The last count is for distinct **linear words**. It yields an asymptotic lower bound of 8! / 312⁸ on the fraction requiring two cuts among words with exactly eight ones and an even number N of zeros. The limit calculation is elementary. The finite family and its cardinality are proved in Lean.
 
+## Further results on two cuts
+
+The [R2.H1 proof project](R2H1/README.md) proves the ordinary two-cut conjecture for every even word with at most twelve runs. It also proves the price test for every even number of ones up to eighteen, with no bound on zeros. For the price test, reorder three pieces of the original word, double every zero and check for a shuffle square. [The unrestricted reduction](R2H1/REDUCTION.md) leaves two questions open.
+
 ## Reproduce the proofs
 
 Install [elan](https://github.com/leanprover/elan) and Python 3.10 or later. Run the following in the root of a clean checkout. The first run downloads Lean and Mathlib dependencies.

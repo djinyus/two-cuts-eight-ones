@@ -1,0 +1,29 @@
+Radii and the two-cut price condition
+
+This package incorporates Lean code from the Left to Solve project.
+Copyright 2026 Guillaume Baud and the Left to Solve contributors.
+See LICENSES/Apache-2.0.txt and LICENSES/Left-to-Solve.NOTICE.
+
+Lean/OMAStatements/S_shuffle_square_two_cuts.lean
+  Original statement credited to @nlhoahiep at
+  https://github.com/lefttosolve2/open-math-agents/blob/main/statements/shuffle-square-two-cuts.lean
+  This standalone version names the proposition Conjecture and omits the
+  upstream proof placeholder.
+
+Lean/OMAReductions/R_shuffle_square_two_cuts_R2.lean
+  Adapted from the reduction contributed by @djinyus with Codex in
+  https://github.com/lefttosolve2/open-math-agents/pull/373937
+  Commit 36d4cb74cc5a1d65daec139359f50869c2483b54.
+  The hypotheses and proof match the upstream text. The conclusion now
+  names Conjecture directly.
+
+The two files above and the pinned dependency manifest were taken from
+https://github.com/djinyus/two-cuts-eight-ones/releases/tag/v1.0.0
+The manifest now uses the local package name radii.
+The interleaving relation in Lean/R2H1.lean follows the inductive
+presentation in the earlier project's CutBase.lean.
+
+The Lean 4.33.1 dependencies match the formal-conjectures checkout at
+9097e2f90e66d2f6244209cb1c07f7120d17ec53 and retain their own licenses.
+The formal proofs for the new results were developed with Codex (GPT-6).
+The included license and notice apply to the materials identified above.
