@@ -1,0 +1,82 @@
+# Two remaining questions about the price test
+
+The [Lean proof](Lean/R2PriceReduction.lean) in [Left to Solve PR #384556](https://github.com/lefttosolve2/open-math-agents/pull/384556) proves the implication
+
+```lean
+theorem main : H1 → H2 → OMA.R_shuffle_square_two_cuts_R2.H1
+```
+
+The two hypotheses on the left are defined inside `OMA.R_shuffle_square_two_cuts_R2_H1_R1`. Both are open. The conclusion is the price step from [PR #373937](https://github.com/lefttosolve2/open-math-agents/pull/373937). The parity step in that older reduction is a separate question.
+
+## What must a marking pay for?
+
+Take a binary word with $n$ ones, where $n$ is even. A marking colors half the ones red and the rest blue. Write $R(k)$ and $B(k)$ for the numbers of each color among the first $k$ ones of the reordered word. They are nondecreasing, $R(k)+B(k)=k$ and $R(n)=B(n)$.
+
+A price $p$ assigns an integer in $\{-1,0,1\}$ to each rank. A zero following exactly $k$ ones contributes
+
+$$
+U_p(k)=\max\{p(R(k)),-p(B(k))\}.
+$$
+
+The price test requires a single marking for which the sum of these contributions is nonnegative for every price. At either endpoint the two ranks agree, so a zero placed there contributes an absolute value.
+
+## The first question concerns real gap lengths
+
+An input has $n+1$ zero gaps $g_0,\ldots,g_n$, including both ends. Assume each $g_i$ is positive and all subset sums are different. The first question asks for two gap indices $i\le j$, one order from CBA, BAC, ACB and one balanced marking. A gap away from the cuts moves to a fixed place. For a cut gap the entire length is valued at the **best allowable site for that price**. The resulting total must be nonnegative for every price. Neither cut amount is fixed in advance.
+
+For example, in the order BAC with $i<j$, gap $i$ has sites $0,j$ and gap $j$ has sites $j-i,j$. Their combined contribution is
+
+$$
+g_i\max\{U_p(0),U_p(j)\}+g_j\max\{U_p(j-i),U_p(j)\}.
+$$
+
+For a fixed $n$, there are finitely many relevant walks and price restrictions. Each choice gives finitely many linear inequalities. Proving that their regions cover the stated real profiles remains open.
+
+The lemma `adjust_weights` handles zeros and ties in integer profiles. Put $D=2^{n+1}$ and replace $g_i$ by $Dg_i+2^i$. Every subset of the perturbations sums to less than $D$, and the binary digits distinguish subsets. If an integer price originally gave a negative total, scaling would give at most $-D$. Every unit coefficient is at most one, so the perturbation adds at most $D-1$. A successful witness for the perturbed profile therefore works for the upper tests on the original integer profile.
+
+## Why one zero is the only possible rounding failure
+
+Let $X(p),Y(p)$ be the two possible revenues of a flexible zero. Each may itself be the maximum of several allowed revenues. Let $T(p)$ sum the revenues of the other zeros. Suppose $r+1$ copies can choose between $X$ and $Y$, and
+
+$$
+T(p)+(r+1)\max\{X(p),Y(p)\}\ge0
+$$
+
+for every unit price. Try assigning one copy to a fixed side and keeping the other $r$ copies flexible. Set $F=T+r\max(X,Y)$.
+
+For any two unit prices $p,q$, take the signed threshold functions on $2p+q$ at levels $0,1,2$. At level $j$ the output on $t$ is $1$ for $t>j$, $-1$ for $t<-j$, and $0$ otherwise. Each function is odd and monotone, so it commutes with negation and maximum. The three outputs sum to $t$ on the integer interval $[-3,3]$. Summing the three tests and bounding the fixed contributions above gives
+
+$$
+0\le 2F(p)+F(q)+
+\max\{2X(p)+X(q),2Y(p)+Y(q)\}.
+$$
+
+If both choices fail there are prices $p,q$ with $F(p)+X(p)\le-1$ and $F(q)+Y(q)\le-1$. In the displayed maximum the first option would give at most $-2+F(q)+X(q)$. Since $F(q)\le0$ and $X(q)\le1$, that is impossible. The other option forces $F(p)+Y(p)\ge1$ by integrality. Thus $F(p)=0$, $X(p)=-1$ and $Y(p)=1$. Interchanging the roles gives the opposite signs at $q$ and $F(q)=0$.
+
+Now $T(p)=T(q)=-r$. Apply the same three tests to all $r+1$ flexible copies at once. They give $0\le-3r+(r+1)=1-2r$, so $r=0$. This is the core of `average`, `obstruct` and `one_choice`. Iteration places every copy except possibly the last. A site at an endpoint precludes the negative value needed for a failure.
+
+## The second question concerns a forced half
+
+When a failure remains, the fixed word is $xyz$ with an odd number of zeros. One more zero may go just before or just after $y$. The upper tests pass. Two prices give zero total on $xyz$ and opposite revenue pairs $(-1,1)$ and $(1,-1)$ at those sites. If the first site receives a fraction $t$ of the zero, the two tests read $1-2t\ge0$ and $2t-1\ge0$. Both hold only at $t=1/2$.
+
+The open repair question asks for a price witness for each of the two possible inputs $yx0z$ and $x0zy$. It permits new cuts, a new order and a new marking. For the order CBA the two cut gaps both have exterior options, so this issue never arises. For BAC and ACB one gap has an exterior option. The two interior sites of the other gap give the only remaining case.
+
+### A locked zero and its repair
+
+[LockExample.lean](Lean/LockExample.lean) checks a complete example. Take $x=1$, $y=11$ and $z=111110$. The base word has eight ones and one final zero. Alternate red and blue, starting with red. The two sites have ranks $(1,0)$ and $(2,1)$. Their revenues are at least $p(1)$ and $-p(1)$ respectively. The last zero contributes $|p(4)|$. Every upper test therefore passes.
+
+Take $p(0)=1$, $p(1)=-1$ and all other prices zero. Take $q(1)=1$, $q(2)=-1$ and all other prices zero. These give the opposite tight constraints. The parent lemma `weights_exist` supplies the weight function required by `LockExample.locked`.
+
+The lemma `neither_site` rules out both integral placements even after changing the marking. At the first zero the two ranks sum to one or three. They differ from each other and are both less than four, while at the final zero both ranks are four. The first zero has no possible partner in the compatibility permutation. In contrast, `half_split` interleaves two copies of `101110` after putting one doubled copy at each site.
+
+The lemma `repaired` gives an ordinary shuffle square for both input orders. Rotate `1110111110` after eight letters or `1011111011` after six. Both rotations give `1011101111`, a shuffle of two copies of `10111`. This verifies the repair in this instance. The general repair problem remains open.
+
+## Checking the submitted theorem
+
+From this project directory, after obtaining the pinned Mathlib cache, run
+
+```sh
+lake env python3 verify.py --reduction
+```
+
+The script compiles the two dependency modules and the reduction, then checks the axiom report for `main`. This small replay does not need the large case proofs. The local copy of the parent statement uses a named proposition for the open conjecture. The official checker separately verified the submission against the unmodified upstream files and the exact target.

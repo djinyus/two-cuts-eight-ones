@@ -1,0 +1,737 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+OK OMAStatements/S_shuffle_square_two_cuts
+OK OMAReductions/R_shuffle_square_two_cuts_R2
+OK R2H1
+OK Sixteen
+OK Projection
+OK RunReduction
+OK MatchedRuns/Core
+OK MatchedRuns/Weights0
+OK MatchedRuns/Weights1
+OK MatchedRuns/Weights2
+OK MatchedRuns/Drawing0
+OK MatchedRuns/Drawing1
+OK MatchedRuns/Drawing2
+OK MatchedRuns/Drawing3
+OK MatchedRuns/Drawing4
+OK MatchedRuns/Drawing5
+OK MatchedRuns/Drawing6
+OK MatchedRuns/Drawing7
+OK MatchedRuns/Drawing8
+OK MatchedRuns/Cover0
+OK MatchedRuns/Cover1
+OK MatchedRuns/Cover2
+OK MatchedRuns/Cover3
+OK MatchedRuns/Cover4
+OK MatchedRuns/Cover5
+OK MatchedRuns/Cover6
+OK MatchedRuns/Cover7
+OK MatchedRuns/Cover8
+OK MatchedRuns/Cover9
+OK MatchedRuns/Cover10
+OK MatchedRuns/Cover11
+OK MatchedRuns/Cover12
+OK MatchedRuns/Cover13
+OK MatchedRuns/Cover14
+OK MatchedRuns/Done
+OK TwelveRuns
+OK Forced
+OK Midpoint
+OK UniformGaps
+OK Fourfold
+OK Shuttle
+OK BinaryLayers
+OK OddOffset
+OK Insertion
+OK Peaks
+OK NineToTwo
+OK DominantMore
+OK EighteenAssembly
+OK EighteenParts/Proof00_0
+OK EighteenParts/Proof00_1
+OK EighteenParts/Proof00_10
+OK EighteenParts/Proof00_11
+OK EighteenParts/Proof00_12
+OK EighteenParts/Proof00_13
+OK EighteenParts/Proof00_14
+OK EighteenParts/Proof00_15
+OK EighteenParts/Proof00_16
+OK EighteenParts/Proof00_17
+OK EighteenParts/Proof00_18
+OK EighteenParts/Proof00_19
+OK EighteenParts/Proof00_2
+OK EighteenParts/Proof00_20
+OK EighteenParts/Proof00_21
+OK EighteenParts/Proof00_22
+OK EighteenParts/Proof00_23
+OK EighteenParts/Proof00_24
+OK EighteenParts/Proof00_25
+OK EighteenParts/Proof00_26
+OK EighteenParts/Proof00_27
+OK EighteenParts/Proof00_28
+OK EighteenParts/Proof00_29
+OK EighteenParts/Proof00_3
+OK EighteenParts/Proof00_30
+OK EighteenParts/Proof00_31
+OK EighteenParts/Proof00_32
+OK EighteenParts/Proof00_33
+OK EighteenParts/Proof00_34
+OK EighteenParts/Proof00_35
+OK EighteenParts/Proof00_36
+OK EighteenParts/Proof00_37
+OK EighteenParts/Proof00_38
+OK EighteenParts/Proof00_39
+OK EighteenParts/Proof00_4
+OK EighteenParts/Proof00_40
+OK EighteenParts/Proof00_41
+OK EighteenParts/Proof00_42
+OK EighteenParts/Proof00_43
+OK EighteenParts/Proof00_44
+OK EighteenParts/Proof00_45
+OK EighteenParts/Proof00_46
+OK EighteenParts/Proof00_47
+OK EighteenParts/Proof00_48
+OK EighteenParts/Proof00_49
+OK EighteenParts/Proof00_5
+OK EighteenParts/Proof00_50
+OK EighteenParts/Proof00_51
+OK EighteenParts/Proof00_52
+OK EighteenParts/Proof00_53
+OK EighteenParts/Proof00_54
+OK EighteenParts/Proof00_55
+OK EighteenParts/Proof00_56
+OK EighteenParts/Proof00_57
+OK EighteenParts/Proof00_58
+OK EighteenParts/Proof00_59
+OK EighteenParts/Proof00_6
+OK EighteenParts/Proof00_60
+OK EighteenParts/Proof00_61
+OK EighteenParts/Proof00_62
+OK EighteenParts/Proof00_7
+OK EighteenParts/Proof00_8
+OK EighteenParts/Proof00_9
+OK EighteenParts/Proof01_0
+OK EighteenParts/Proof01_1
+OK EighteenParts/Proof02_0
+OK EighteenParts/Proof02_1
+OK EighteenParts/Proof02_10
+OK EighteenParts/Proof02_11
+OK EighteenParts/Proof02_12
+OK EighteenParts/Proof02_13
+OK EighteenParts/Proof02_14
+OK EighteenParts/Proof02_15
+OK EighteenParts/Proof02_16
+OK EighteenParts/Proof02_17
+OK EighteenParts/Proof02_18
+OK EighteenParts/Proof02_19
+OK EighteenParts/Proof02_2
+OK EighteenParts/Proof02_20
+OK EighteenParts/Proof02_21
+OK EighteenParts/Proof02_22
+OK EighteenParts/Proof02_23
+OK EighteenParts/Proof02_24
+OK EighteenParts/Proof02_25
+OK EighteenParts/Proof02_26
+OK EighteenParts/Proof02_27
+OK EighteenParts/Proof02_28
+OK EighteenParts/Proof02_29
+OK EighteenParts/Proof02_3
+OK EighteenParts/Proof02_30
+OK EighteenParts/Proof02_31
+OK EighteenParts/Proof02_32
+OK EighteenParts/Proof02_33
+OK EighteenParts/Proof02_34
+OK EighteenParts/Proof02_35
+OK EighteenParts/Proof02_36
+OK EighteenParts/Proof02_37
+OK EighteenParts/Proof02_38
+OK EighteenParts/Proof02_39
+OK EighteenParts/Proof02_4
+OK EighteenParts/Proof02_40
+OK EighteenParts/Proof02_41
+OK EighteenParts/Proof02_42
+OK EighteenParts/Proof02_5
+OK EighteenParts/Proof02_6
+OK EighteenParts/Proof02_7
+OK EighteenParts/Proof02_8
+OK EighteenParts/Proof02_9
+OK EighteenParts/Proof03_0
+OK EighteenParts/Proof03_1
+OK EighteenParts/Proof03_10
+OK EighteenParts/Proof03_2
+OK EighteenParts/Proof03_3
+OK EighteenParts/Proof03_4
+OK EighteenParts/Proof03_5
+OK EighteenParts/Proof03_6
+OK EighteenParts/Proof03_7
+OK EighteenParts/Proof03_8
+OK EighteenParts/Proof03_9
+OK EighteenParts/Proof04_0
+OK EighteenParts/Proof05_0
+OK EighteenParts/Proof05_1
+OK EighteenParts/Proof05_10
+OK EighteenParts/Proof05_11
+OK EighteenParts/Proof05_12
+OK EighteenParts/Proof05_13
+OK EighteenParts/Proof05_14
+OK EighteenParts/Proof05_15
+OK EighteenParts/Proof05_16
+OK EighteenParts/Proof05_17
+OK EighteenParts/Proof05_18
+OK EighteenParts/Proof05_19
+OK EighteenParts/Proof05_2
+OK EighteenParts/Proof05_20
+OK EighteenParts/Proof05_21
+OK EighteenParts/Proof05_22
+OK EighteenParts/Proof05_23
+OK EighteenParts/Proof05_24
+OK EighteenParts/Proof05_25
+OK EighteenParts/Proof05_26
+OK EighteenParts/Proof05_27
+OK EighteenParts/Proof05_3
+OK EighteenParts/Proof05_4
+OK EighteenParts/Proof05_5
+OK EighteenParts/Proof05_6
+OK EighteenParts/Proof05_7
+OK EighteenParts/Proof05_8
+OK EighteenParts/Proof05_9
+OK EighteenParts/Proof06_0
+OK EighteenParts/Proof06_1
+OK EighteenParts/Proof06_10
+OK EighteenParts/Proof06_11
+OK EighteenParts/Proof06_12
+OK EighteenParts/Proof06_13
+OK EighteenParts/Proof06_14
+OK EighteenParts/Proof06_15
+OK EighteenParts/Proof06_16
+OK EighteenParts/Proof06_17
+OK EighteenParts/Proof06_18
+OK EighteenParts/Proof06_19
+OK EighteenParts/Proof06_2
+OK EighteenParts/Proof06_20
+OK EighteenParts/Proof06_21
+OK EighteenParts/Proof06_22
+OK EighteenParts/Proof06_3
+OK EighteenParts/Proof06_4
+OK EighteenParts/Proof06_5
+OK EighteenParts/Proof06_6
+OK EighteenParts/Proof06_7
+OK EighteenParts/Proof06_8
+OK EighteenParts/Proof06_9
+OK EighteenParts/Proof07_0
+OK EighteenParts/Proof07_1
+OK EighteenParts/Proof07_10
+OK EighteenParts/Proof07_2
+OK EighteenParts/Proof07_3
+OK EighteenParts/Proof07_4
+OK EighteenParts/Proof07_5
+OK EighteenParts/Proof07_6
+OK EighteenParts/Proof07_7
+OK EighteenParts/Proof07_8
+OK EighteenParts/Proof07_9
+OK EighteenParts/Proof08_0
+OK EighteenParts/Proof08_1
+OK EighteenParts/Proof08_10
+OK EighteenParts/Proof08_11
+OK EighteenParts/Proof08_12
+OK EighteenParts/Proof08_13
+OK EighteenParts/Proof08_14
+OK EighteenParts/Proof08_15
+OK EighteenParts/Proof08_16
+OK EighteenParts/Proof08_17
+OK EighteenParts/Proof08_18
+OK EighteenParts/Proof08_19
+OK EighteenParts/Proof08_2
+OK EighteenParts/Proof08_20
+OK EighteenParts/Proof08_21
+OK EighteenParts/Proof08_22
+OK EighteenParts/Proof08_23
+OK EighteenParts/Proof08_24
+OK EighteenParts/Proof08_25
+OK EighteenParts/Proof08_26
+OK EighteenParts/Proof08_27
+OK EighteenParts/Proof08_28
+OK EighteenParts/Proof08_29
+OK EighteenParts/Proof08_3
+OK EighteenParts/Proof08_30
+OK EighteenParts/Proof08_31
+OK EighteenParts/Proof08_32
+OK EighteenParts/Proof08_33
+OK EighteenParts/Proof08_34
+OK EighteenParts/Proof08_4
+OK EighteenParts/Proof08_5
+OK EighteenParts/Proof08_6
+OK EighteenParts/Proof08_7
+OK EighteenParts/Proof08_8
+OK EighteenParts/Proof08_9
+OK EighteenParts/Proof11_0
+OK EighteenParts/Proof12_0
+OK EighteenParts/Proof12_1
+OK EighteenParts/Proof12_2
+OK EighteenParts/Proof12_3
+OK EighteenParts/Proof13_0
+OK EighteenParts/Proof14_0
+OK EighteenParts/Proof15_0
+OK EighteenParts/Proof15_1
+OK EighteenParts/Proof15_2
+OK EighteenParts/Proof15_3
+OK EighteenParts/Proof16_0
+OK EighteenParts/Proof16_1
+OK EighteenParts/Proof16_2
+OK EighteenParts/Proof17_0
+OK EighteenParts/Proof17_1
+OK EighteenParts/Proof17_2
+OK EighteenParts/Proof18_0
+OK EighteenParts/Proof18_1
+OK EighteenParts/Proof18_2
+OK EighteenParts/Proof18_3
+OK EighteenParts/Proof18_4
+OK EighteenParts/Proof18_5
+OK EighteenParts/Proof18_6
+OK EighteenParts/Proof18_7
+OK EighteenParts/Proof22_0
+OK EighteenParts/Proof22_1
+OK EighteenParts/Proof22_10
+OK EighteenParts/Proof22_11
+OK EighteenParts/Proof22_12
+OK EighteenParts/Proof22_13
+OK EighteenParts/Proof22_14
+OK EighteenParts/Proof22_15
+OK EighteenParts/Proof22_16
+OK EighteenParts/Proof22_17
+OK EighteenParts/Proof22_18
+OK EighteenParts/Proof22_19
+OK EighteenParts/Proof22_2
+OK EighteenParts/Proof22_20
+OK EighteenParts/Proof22_21
+OK EighteenParts/Proof22_22
+OK EighteenParts/Proof22_23
+OK EighteenParts/Proof22_24
+OK EighteenParts/Proof22_25
+OK EighteenParts/Proof22_26
+OK EighteenParts/Proof22_27
+OK EighteenParts/Proof22_28
+OK EighteenParts/Proof22_29
+OK EighteenParts/Proof22_3
+OK EighteenParts/Proof22_30
+OK EighteenParts/Proof22_4
+OK EighteenParts/Proof22_5
+OK EighteenParts/Proof22_6
+OK EighteenParts/Proof22_7
+OK EighteenParts/Proof22_8
+OK EighteenParts/Proof22_9
+OK EighteenParts/Proof23_0
+OK EighteenParts/Proof23_1
+OK EighteenParts/Proof23_2
+OK EighteenParts/Proof23_3
+OK EighteenParts/Proof23_4
+OK EighteenParts/Proof23_5
+OK EighteenParts/Proof23_6
+OK EighteenParts/Proof23_7
+OK EighteenParts/Proof24_0
+OK EighteenParts/Proof24_1
+OK EighteenParts/Proof25_0
+OK EighteenParts/Proof25_1
+OK EighteenParts/Proof25_10
+OK EighteenParts/Proof25_11
+OK EighteenParts/Proof25_12
+OK EighteenParts/Proof25_13
+OK EighteenParts/Proof25_14
+OK EighteenParts/Proof25_15
+OK EighteenParts/Proof25_16
+OK EighteenParts/Proof25_2
+OK EighteenParts/Proof25_3
+OK EighteenParts/Proof25_4
+OK EighteenParts/Proof25_5
+OK EighteenParts/Proof25_6
+OK EighteenParts/Proof25_7
+OK EighteenParts/Proof25_8
+OK EighteenParts/Proof25_9
+OK EighteenParts/Proof26_0
+OK EighteenParts/Proof26_1
+OK EighteenParts/Proof26_10
+OK EighteenParts/Proof26_11
+OK EighteenParts/Proof26_12
+OK EighteenParts/Proof26_13
+OK EighteenParts/Proof26_14
+OK EighteenParts/Proof26_15
+OK EighteenParts/Proof26_16
+OK EighteenParts/Proof26_17
+OK EighteenParts/Proof26_18
+OK EighteenParts/Proof26_19
+OK EighteenParts/Proof26_2
+OK EighteenParts/Proof26_20
+OK EighteenParts/Proof26_21
+OK EighteenParts/Proof26_22
+OK EighteenParts/Proof26_23
+OK EighteenParts/Proof26_24
+OK EighteenParts/Proof26_3
+OK EighteenParts/Proof26_4
+OK EighteenParts/Proof26_5
+OK EighteenParts/Proof26_6
+OK EighteenParts/Proof26_7
+OK EighteenParts/Proof26_8
+OK EighteenParts/Proof26_9
+OK EighteenParts/Proof27_0
+OK EighteenParts/Proof27_1
+OK EighteenParts/Proof27_2
+OK EighteenParts/Proof27_3
+OK EighteenParts/Proof27_4
+OK EighteenParts/Proof27_5
+OK EighteenParts/Proof27_6
+OK EighteenParts/Proof27_7
+OK EighteenParts/Proof28_0
+OK EighteenParts/Proof28_1
+OK EighteenParts/Proof28_10
+OK EighteenParts/Proof28_11
+OK EighteenParts/Proof28_12
+OK EighteenParts/Proof28_13
+OK EighteenParts/Proof28_14
+OK EighteenParts/Proof28_15
+OK EighteenParts/Proof28_16
+OK EighteenParts/Proof28_17
+OK EighteenParts/Proof28_18
+OK EighteenParts/Proof28_19
+OK EighteenParts/Proof28_2
+OK EighteenParts/Proof28_20
+OK EighteenParts/Proof28_21
+OK EighteenParts/Proof28_3
+OK EighteenParts/Proof28_4
+OK EighteenParts/Proof28_5
+OK EighteenParts/Proof28_6
+OK EighteenParts/Proof28_7
+OK EighteenParts/Proof28_8
+OK EighteenParts/Proof28_9
+OK EighteenParts/Proof33_0
+OK EighteenParts/Proof34_0
+OK EighteenParts/Proof35_0
+OK EighteenParts/Proof35_1
+OK EighteenParts/Proof35_2
+OK EighteenParts/Proof36_0
+OK EighteenParts/Proof36_1
+OK EighteenParts/Proof36_2
+OK EighteenParts/Proof36_3
+OK EighteenParts/Proof36_4
+OK EighteenParts/Proof36_5
+OK EighteenParts/Proof36_6
+OK EighteenParts/Proof36_7
+OK EighteenParts/Proof36_8
+OK EighteenParts/Proof37_0
+OK EighteenParts/Proof37_1
+OK EighteenParts/Proof37_2
+OK EighteenParts/Proof37_3
+OK EighteenParts/Proof38_0
+OK EighteenParts/Proof38_1
+OK EighteenParts/Proof38_2
+OK EighteenParts/Proof38_3
+OK EighteenParts/Proof38_4
+OK EighteenParts/Proof38_5
+OK EighteenParts/Proof44_0
+OK EighteenParts/Proof45_0
+OK EighteenParts/Proof45_1
+OK EighteenParts/Proof46_0
+OK EighteenParts/Proof46_1
+OK EighteenParts/Proof47_0
+OK EighteenParts/Proof47_1
+OK EighteenParts/Proof48_0
+OK EighteenParts/Proof48_1
+OK EighteenParts/Proof48_2
+OK EighteenParts/Proof55_0
+OK EighteenParts/Proof55_1
+OK EighteenParts/Proof55_10
+OK EighteenParts/Proof55_11
+OK EighteenParts/Proof55_12
+OK EighteenParts/Proof55_13
+OK EighteenParts/Proof55_14
+OK EighteenParts/Proof55_15
+OK EighteenParts/Proof55_16
+OK EighteenParts/Proof55_17
+OK EighteenParts/Proof55_18
+OK EighteenParts/Proof55_19
+OK EighteenParts/Proof55_2
+OK EighteenParts/Proof55_20
+OK EighteenParts/Proof55_21
+OK EighteenParts/Proof55_22
+OK EighteenParts/Proof55_23
+OK EighteenParts/Proof55_24
+OK EighteenParts/Proof55_25
+OK EighteenParts/Proof55_26
+OK EighteenParts/Proof55_27
+OK EighteenParts/Proof55_28
+OK EighteenParts/Proof55_29
+OK EighteenParts/Proof55_3
+OK EighteenParts/Proof55_30
+OK EighteenParts/Proof55_31
+OK EighteenParts/Proof55_32
+OK EighteenParts/Proof55_33
+OK EighteenParts/Proof55_34
+OK EighteenParts/Proof55_35
+OK EighteenParts/Proof55_4
+OK EighteenParts/Proof55_5
+OK EighteenParts/Proof55_6
+OK EighteenParts/Proof55_7
+OK EighteenParts/Proof55_8
+OK EighteenParts/Proof55_9
+OK EighteenParts/Proof56_0
+OK EighteenParts/Proof56_1
+OK EighteenParts/Proof56_10
+OK EighteenParts/Proof56_11
+OK EighteenParts/Proof56_12
+OK EighteenParts/Proof56_13
+OK EighteenParts/Proof56_14
+OK EighteenParts/Proof56_2
+OK EighteenParts/Proof56_3
+OK EighteenParts/Proof56_4
+OK EighteenParts/Proof56_5
+OK EighteenParts/Proof56_6
+OK EighteenParts/Proof56_7
+OK EighteenParts/Proof56_8
+OK EighteenParts/Proof56_9
+OK EighteenParts/Proof57_0
+OK EighteenParts/Proof58_0
+OK EighteenParts/Proof58_1
+OK EighteenParts/Proof58_2
+OK EighteenParts/Proof58_3
+OK EighteenParts/Proof58_4
+OK EighteenParts/Proof58_5
+OK EighteenParts/Proof66_0
+OK EighteenParts/Proof66_1
+OK EighteenParts/Proof66_10
+OK EighteenParts/Proof66_11
+OK EighteenParts/Proof66_12
+OK EighteenParts/Proof66_13
+OK EighteenParts/Proof66_14
+OK EighteenParts/Proof66_15
+OK EighteenParts/Proof66_16
+OK EighteenParts/Proof66_17
+OK EighteenParts/Proof66_18
+OK EighteenParts/Proof66_19
+OK EighteenParts/Proof66_2
+OK EighteenParts/Proof66_20
+OK EighteenParts/Proof66_21
+OK EighteenParts/Proof66_22
+OK EighteenParts/Proof66_23
+OK EighteenParts/Proof66_24
+OK EighteenParts/Proof66_25
+OK EighteenParts/Proof66_26
+OK EighteenParts/Proof66_27
+OK EighteenParts/Proof66_28
+OK EighteenParts/Proof66_29
+OK EighteenParts/Proof66_3
+OK EighteenParts/Proof66_30
+OK EighteenParts/Proof66_31
+OK EighteenParts/Proof66_32
+OK EighteenParts/Proof66_33
+OK EighteenParts/Proof66_34
+OK EighteenParts/Proof66_35
+OK EighteenParts/Proof66_4
+OK EighteenParts/Proof66_5
+OK EighteenParts/Proof66_6
+OK EighteenParts/Proof66_7
+OK EighteenParts/Proof66_8
+OK EighteenParts/Proof66_9
+OK EighteenParts/Proof67_0
+OK EighteenParts/Proof67_1
+OK EighteenParts/Proof67_2
+OK EighteenParts/Proof67_3
+OK EighteenParts/Proof67_4
+OK EighteenParts/Proof67_5
+OK EighteenParts/Proof67_6
+OK EighteenParts/Proof67_7
+OK EighteenParts/Proof67_8
+OK EighteenParts/Proof68_0
+OK EighteenParts/Proof68_1
+OK EighteenParts/Proof68_10
+OK EighteenParts/Proof68_11
+OK EighteenParts/Proof68_12
+OK EighteenParts/Proof68_13
+OK EighteenParts/Proof68_14
+OK EighteenParts/Proof68_15
+OK EighteenParts/Proof68_16
+OK EighteenParts/Proof68_17
+OK EighteenParts/Proof68_18
+OK EighteenParts/Proof68_19
+OK EighteenParts/Proof68_2
+OK EighteenParts/Proof68_3
+OK EighteenParts/Proof68_4
+OK EighteenParts/Proof68_5
+OK EighteenParts/Proof68_6
+OK EighteenParts/Proof68_7
+OK EighteenParts/Proof68_8
+OK EighteenParts/Proof68_9
+OK EighteenParts/Proof77_0
+OK EighteenParts/Proof78_0
+OK EighteenParts/Proof78_1
+OK EighteenParts/Proof78_2
+OK EighteenParts/Proof78_3
+OK EighteenParts/Proof78_4
+OK EighteenParts/Proof78_5
+OK EighteenParts/Proof88_0
+OK EighteenParts/Proof88_1
+OK EighteenParts/Proof88_2
+OK EighteenParts/Proof88_3
+OK EighteenParts/Proof88_4
+OK LayoutMore0
+OK LayoutMore1
+OK LayoutMore2
+OK LayoutMore3
+OK LayoutMore4
+OK LayoutMore5
+OK LayoutMore6
+OK LayoutMore7
+OK LockExample
+OK MoreLayouts
+OK NewPackets
+OK R2PriceReduction
+OK TypesEighteen
+OK Eighteen
+'HalfZero.h1_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.h1_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.touching_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.h1_twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.h1_long' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.antipodal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.rich_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Boundary.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Boundary.example_counts' depends on axioms: [propext]
+'HalfZero.Boundary.example_passes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.h1_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Orbit.circular_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Orbit.sample_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Orbit.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Flex.choose_once' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Flex.interchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Flex.homogeneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Flex.unrestricted_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Flex.any_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Flex.rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Flex.odd_stretch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Flex.even_stretch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Flex.two_choices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Flex.integer_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Flex.front_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Flex.front_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Strips.swap_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Strips.put_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Strips.fifteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.h1_fourteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Strips.four_types' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Strips.seventeen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.h1_sixteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Projection.odd_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Projection.parity_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Projection.test_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Projection.alternative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Projection.increase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Projection.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Projection.square_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Runs.grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Runs.grow_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Runs.extend_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Runs.extend_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Runs.smaller' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Runs.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Runs.first_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Runs.second_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Runs.finite_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Runs.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Runs.subset_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Runs.h1_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Arcs.flat' does not depend on any axioms
+'HalfZero.Arcs.small_runs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Arcs.paired_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Arcs.twelve_runs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Arcs.h1_twelve_runs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Fixed.full_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Fixed.simultaneously' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Fixed.ordinary_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Fixed.price_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Fixed.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Midpoint.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Midpoint.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Midpoint.interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Midpoint.middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Midpoint.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Midpoint.cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Midpoint.local_rotation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Midpoint.comparable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Midpoint.comparable_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Pad.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Pad.robust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Pad.round_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Pad.delete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Pad.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Pad.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Pad.h1_sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Pad.h1_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Four.triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Four.repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Four.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Four.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Four.circular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Four.circular_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Links.Route.thenDo' depends on axioms: [propext]
+'HalfZero.Links.Route.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Links.rotate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Links.first_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Links.last_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Links.first_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Links.singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Links.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Masks.Dense.safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Masks.Edges.safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Masks.Safe.left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Masks.Safe.right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Masks.six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Masks.ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Masks.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Masks.safe_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Masks.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Masks.ten_exception' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Offset.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Offset.project_seam' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Offset.rotate_back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Offset.strict_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Offset.strict_four_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Offset.trail_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Offset.lead_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Offset.same_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Offset.both_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Offset.small_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Noise.Extra.soft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Noise.Soft.shrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Noise.reverse_pieces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Noise.arbitrary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Noise.fixed_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Noise.aligned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Noise.h1_aligned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Noise.anywhere' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Noise.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Noise.allowed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Noise.h1_isolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Peaks.fixed_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Peaks.no_odd_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Peaks.no_even_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Peaks.alternating' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Peaks.filled_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Peaks.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Peaks.h1_peaks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Nine.narrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Nine.room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Nine.meet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Nine.both_sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Nine.circular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Nine.circular_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Nine.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Nine.strict_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.R_shuffle_square_two_cuts_R2_H1_R1.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.h1_eighteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.restrict_twenty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Projection.family_eighteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Projection.square_family_eighteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Offset.squares_eighteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.LockExample.locked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.LockExample.neither_site' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.LockExample.half_split' depends on axioms: [propext]
+'HalfZero.LockExample.repaired' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK Audit

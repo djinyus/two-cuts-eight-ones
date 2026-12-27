@@ -1,0 +1,8 @@
+.lake/
+__pycache__/
+*.pyc
+*.olean
+*.ilean
+/Lean/EighteenParts/
+/Lean/MatchedRuns/*.lean
+!/Lean/MatchedRuns/Core.lean
