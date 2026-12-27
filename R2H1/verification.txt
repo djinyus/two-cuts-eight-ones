@@ -586,6 +586,7 @@ OK R2PriceReduction
 OK TypesEighteen
 OK Eighteen
 OK Descent
+OK GapRepair
 'HalfZero.h1_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HalfZero.h1_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HalfZero.touching_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -738,4 +739,12 @@ OK Descent
 'HalfZero.Descent.repair_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HalfZero.Descent.repair_single' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HalfZero.Descent.all_scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Descent.tie_of_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Descent.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Descent.modular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Descent.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Descent.third_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Descent.trailing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Descent.trailing_modular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfZero.Descent.single_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
 OK Audit

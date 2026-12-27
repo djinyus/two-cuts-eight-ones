@@ -126,9 +126,12 @@ def audit(options, env):
         imports = [REDUCTION]
         theorems = [REDUCTION_THEOREM]
         if options.example:
-            imports.extend(["LockExample", "Descent"])
+            imports.extend(["LockExample", "Descent", "GapRepair"])
             theorems.extend("HalfZero.Descent." + name for name in
                             ("repair_iff", "repair_single", "all_scales"))
+            theorems.extend("HalfZero.Descent." + name for name in
+                            ("tie_of_failure", "separated", "modular", "parity",
+                             "third_loss", "trailing", "trailing_modular", "single_remaining"))
             theorems.extend("HalfZero.LockExample." + name for name in
                             ("locked", "neither_site", "half_split", "repaired"))
         audit_lines = [f"import {name}" for name in imports]
@@ -172,7 +175,7 @@ def main():
     OUT.mkdir(exist_ok=True, parents=True)
     env["LEAN_PATH"] = str(OUT) + os.pathsep + env["LEAN_PATH"]
     if options.reduction or options.example:
-        names = [REDUCTION] + (["LockExample", "Descent"] if options.example else [])
+        names = [REDUCTION] + (["LockExample", "Descent", "GapRepair"] if options.example else [])
     else:
         prepare()
         names = [p.relative_to(SOURCES).with_suffix("").as_posix().replace("/", ".")

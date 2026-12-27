@@ -1,3 +1,4 @@
+import GapRepair
 import Descent
 import LockExample
 import R2PriceReduction
@@ -169,3 +170,11 @@ import RunReduction
 #print axioms HalfZero.Descent.repair_iff
 #print axioms HalfZero.Descent.repair_single
 #print axioms HalfZero.Descent.all_scales
+#print axioms HalfZero.Descent.tie_of_failure
+#print axioms HalfZero.Descent.separated
+#print axioms HalfZero.Descent.modular
+#print axioms HalfZero.Descent.parity
+#print axioms HalfZero.Descent.third_loss
+#print axioms HalfZero.Descent.trailing
+#print axioms HalfZero.Descent.trailing_modular
+#print axioms HalfZero.Descent.single_remaining

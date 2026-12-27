@@ -91,6 +91,30 @@ $$
 
 where $F_p$ is the fixed revenue on $xyz$. This is exactly the test after doubling the fixed zeros and putting one additional zero at each site. Thus the price-free hypothesis applies. The all-scales formulation follows from the earlier rescaling theorem.
 
+## When the split can be repaired
+
+[GapRepair.lean](Lean/GapRepair.lean) proves unconditional cases of the one-orientation assertion above. All bounds below concern the **base word** $v=xyz$. Write $g_k$ for its zero gap after $k$ ones, and let $i,j$ count the ones in $x,xy$ respectively. Assume $F(E(x)0E(y)0E(z))$. The goal is $P(yx0z)$.
+
+**A tie is necessary for failure.** If the goal fails, disjoint sets $A,B$ of gap indices must exist with
+
+$$
+i\in A,\quad j\in B,\qquad \sum_{k\in A}g_k=\sum_{k\in B}g_k.
+$$
+
+This rules out a failure when all subset sums are distinct. More generally, if $d$ divides every gap outside $i,j$, it must divide $g_i-g_j$ in any failure. Thus when the total number of zeros in $v$ is odd, even gaps everywhere outside the two sites suffice for a repair. No bound on the number of ones is needed.
+
+For the proof, choose a balanced marking of the doubled profile. Write $T$ for the revenue of the base word at a unit price, and $X,Y$ for the two site revenues. Then $2T+X+Y\ge0$. If inserting the entire zero at the first site always pays, exchanging the prefix pieces finishes the repair. Otherwise some price gives $T+X<0$. Integrality and the unit bounds force $T=0$, $X=-1$, $Y=1$. The negative and positive gap coefficients form the two sides of the tie. When the total zero count is odd, the gaps outside their union have odd total. In particular at least one of them is odd.
+
+**A third placement gives a different test.** Suppose $y$ ends in a zero. If $d$ divides every gap outside $0,i,j$, failure also requires
+
+$$
+d\mid g_i+g_j+1.
+$$
+
+Indeed, write $y=y'0$. Cut the input into $y'$, $0x$ and $0z$. Exchanging the first two gives $0xyz$. If this placement fails under the marking, then $T+U_p(0)<0$ for some price. Since the initial contribution is nonnegative, the doubled inequality forces $T=-1$, $U_p(0)=0$ and $X=Y=1$. The congruence follows. In particular, if every gap except the initial one is divisible by a common $d>1$, the repair succeeds.
+
+The theorem `HalfZero.Descent.single_remaining` restricts the open question to ties with an odd gap outside the two sites. Zero-length gaps count as indices, so a tie can involve two empty sites. A tie alone gives no counterexample.
+
 ## Checking the submitted theorem
 
 From this project directory, after obtaining the pinned Mathlib cache, run
