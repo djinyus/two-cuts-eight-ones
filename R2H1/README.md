@@ -8,6 +8,8 @@ This project proves several cases and reduces the unrestricted price step to two
 
 [One explicit example](REDUCTION.md#a-locked-zero-and-its-repair) shows why rounding a fixed cut can fail and how a new rotation can repair it.
 
+[The scale equivalence](REDUCTION.md#an-equivalent-question-without-prices) removes prices from the second open question. For words with an even number of zeros, the general repair is equivalent to showing that success after doubling every zero implies success for the original word, even if the new cuts split doubled zeros.
+
 ## What the bounds mean
 
 A shuffle square is a word whose positions can be split into two subsequences that read identically. The price test has a useful equivalent form. **Make both cuts in the original word, reorder the pieces, then double every zero.** The resulting word must be a shuffle square. [`HalfZero.h1_iff`](Lean/R2H1.lean) proves this equivalence. Doubling can make a difference. For instance, `0110` is not a shuffle square in its given order, while `001100` splits into two copies of `010`.
@@ -33,7 +35,7 @@ lake exe cache get
 lake env python3 verify.py --reduction
 ```
 
-To include the explicit obstruction and its repair, use `lake env python3 verify.py --example`. This also checks the foundational module `R2H1.lean`.
+To include the scale equivalence and the explicit obstruction and its repair, use `lake env python3 verify.py --example`. This also checks the foundational module `R2H1.lean`.
 
 For all theorems use the following command after obtaining the cache.
 

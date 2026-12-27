@@ -1,7 +1,7 @@
 """Replay the Lean proofs with bounded memory. Run via lake env python3 verify.py.
 
 --reduction checks only the file submitted to Left to Solve and its two imports.
---example additionally checks the explicit half-zero obstruction and its repair.
+--example additionally checks the scale equivalence and the explicit half-zero example.
 --resume trusts the local cache only when input and output hashes still agree.
 """
 from argparse import ArgumentParser
@@ -126,7 +126,9 @@ def audit(options, env):
         imports = [REDUCTION]
         theorems = [REDUCTION_THEOREM]
         if options.example:
-            imports.append("LockExample")
+            imports.extend(["LockExample", "Descent"])
+            theorems.extend("HalfZero.Descent." + name for name in
+                            ("repair_iff", "repair_single", "all_scales"))
             theorems.extend("HalfZero.LockExample." + name for name in
                             ("locked", "neither_site", "half_split", "repaired"))
         audit_lines = [f"import {name}" for name in imports]
@@ -170,7 +172,7 @@ def main():
     OUT.mkdir(exist_ok=True, parents=True)
     env["LEAN_PATH"] = str(OUT) + os.pathsep + env["LEAN_PATH"]
     if options.reduction or options.example:
-        names = [REDUCTION] + (["LockExample"] if options.example else [])
+        names = [REDUCTION] + (["LockExample", "Descent"] if options.example else [])
     else:
         prepare()
         names = [p.relative_to(SOURCES).with_suffix("").as_posix().replace("/", ".")

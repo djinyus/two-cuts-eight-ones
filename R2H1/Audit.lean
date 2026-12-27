@@ -1,3 +1,4 @@
+import Descent
 import LockExample
 import R2PriceReduction
 import Eighteen
@@ -165,3 +166,6 @@ import RunReduction
 #print axioms HalfZero.LockExample.neither_site
 #print axioms HalfZero.LockExample.half_split
 #print axioms HalfZero.LockExample.repaired
+#print axioms HalfZero.Descent.repair_iff
+#print axioms HalfZero.Descent.repair_single
+#print axioms HalfZero.Descent.all_scales

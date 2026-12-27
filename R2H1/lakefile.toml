@@ -58,6 +58,7 @@ roots = [
   "NineToTwo",
   "R2PriceReduction",
   "LockExample",
+  "Descent",
   "TypesEighteen",
   "NewPackets",
   "LayoutMore0",

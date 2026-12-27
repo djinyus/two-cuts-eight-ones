@@ -71,6 +71,26 @@ The lemma `neither_site` rules out both integral placements even after changing 
 
 The lemma `repaired` gives an ordinary shuffle square for both input orders. Rotate `1110111110` after eight letters or `1011111011` after six. Both rotations give `1011101111`, a shuffle of two copies of `10111`. This verifies the repair in this instance. The general repair problem remains open.
 
+## An equivalent question without prices
+
+[Descent.lean](Lean/Descent.lean) gives three equivalent forms of the new H2. Write $E(w)$ for the word obtained by doubling each zero, $F(w)$ for the assertion that $E(w)$ is a shuffle square, and $P(w)$ for the assertion that two cuts and a reordering of $w$ give some word satisfying $F$.
+
+* **Descent.** For every word with an even number of zeros, $P(E(w))$ implies $P(w)$. The cuts on the larger word may separate the two copies of a zero.
+* **One orientation.** For all words $x,y,z$ with an odd number of zeros in $xyz$, if $F(E(x)0E(y)0E(z))$ holds, then $P(yx0z)$ holds. Reversal gives the other input order.
+* **All scales.** For every word with an even number of zeros, replacing every zero by the same positive number of copies preserves and reflects $P$.
+
+These are equivalences. The general assertions remain open.
+
+To see why H2 implies descent, consider first an exchange of the first two pieces. A cut in a doubled zero leaves two pieces of combined length two. Replace their separate revenues by twice the larger revenue. Reading the marking as a walk on the ones, the resulting inequality divides by two and becomes precisely the upper test for the original word. The lemma `settle_front` from the reduction now applies. Reversal handles a suffix exchange. The reverse order of all three pieces already admits descent without H2.
+
+Conversely, descent implies the one-orientation assertion by splitting the distinguished doubled zero between the two available sites. To recover H2 from that assertion, use the two tight prices $q,r$. For an arbitrary unit price $p$, the three-level inequality applied to $2p+q$ and $2p+r$ forces
+
+$$
+2F_p+U_p(l)+U_p(r)\ge 0,
+$$
+
+where $F_p$ is the fixed revenue on $xyz$. This is exactly the test after doubling the fixed zeros and putting one additional zero at each site. Thus the price-free hypothesis applies. The all-scales formulation follows from the earlier rescaling theorem.
+
 ## Checking the submitted theorem
 
 From this project directory, after obtaining the pinned Mathlib cache, run
